@@ -4,13 +4,13 @@
 
 **鼠标移过去看额度，再点一下，听大小姐聊两句。**
 
-[![版本](https://img.shields.io/github/v/release/hrh20060824-stack/qwen-desktop-pet?color=6266ca&label=Release)](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/latest)
-[![构建](https://github.com/hrh20060824-stack/qwen-desktop-pet/actions/workflows/build.yml/badge.svg)](https://github.com/hrh20060824-stack/qwen-desktop-pet/actions/workflows/build.yml)
-[![下载](https://img.shields.io/github/downloads/hrh20060824-stack/qwen-desktop-pet/total?label=Downloads&color=7674cb)](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases)
+[![版本](https://img.shields.io/github/v/release/wenhe824/qwen-desktop-pet?color=6266ca&label=Release)](https://github.com/wenhe824/qwen-desktop-pet/releases/latest)
+[![构建](https://github.com/wenhe824/qwen-desktop-pet/actions/workflows/build.yml/badge.svg)](https://github.com/wenhe824/qwen-desktop-pet/actions/workflows/build.yml)
+[![下载](https://img.shields.io/github/downloads/wenhe824/qwen-desktop-pet/total?label=Downloads&color=7674cb)](https://github.com/wenhe824/qwen-desktop-pet/releases)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-417cc5)
 [![Code MIT](https://img.shields.io/badge/Code-MIT-446e82)](LICENSE)
 
-[**下载千问版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.2/QwenLady-Qianwen-v1.0.2.exe)　·　[**下载 Qoder 版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.2/QwenLady-Qoder-v1.0.2.exe)　·　[**双版本合集**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.2/QwenLady-All-v1.0.2.zip)
+[**下载千问版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.3/QwenLady-Qianwen-v1.0.3.exe)　·　[**下载 Qoder 版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.3/QwenLady-Qoder-v1.0.3.exe)　·　[**双版本合集**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.3/QwenLady-All-v1.0.3.zip)
 
 ![千问大小姐的千问额度页、Qoder 额度页和千言问语台词页](docs/preview.png)
 
@@ -37,7 +37,7 @@
 
 默认只在客户端窗口处于前台时显示。千问版识别默认安装路径 `%LOCALAPPDATA%\Programs\QianwenApp\qianwen.exe`。只想用桌宠时，可右键托盘图标进入设置，关闭「仅在千问窗口内显示」或「仅在 Qoder 窗口内显示」。自动读取额度仍需对应客户端和有效的本地数据。
 
-1. 打开并登录对应客户端。从 [正式版本页](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/latest) 下载匹配的 EXE，或解压合集。请核对来源和校验值，发布文件未做代码签名。
+1. 打开并登录对应客户端。从 [正式版本页](https://github.com/wenhe824/qwen-desktop-pet/releases/latest) 下载匹配的 EXE，或解压合集。请核对来源和校验值，发布文件未做代码签名。
 2. 双击运行，切回客户端。把鼠标放到大小姐身上看额度，继续点击切换台词。默认移开约 6.5 秒后收起气泡。
 3. 点击挂件旁的 **☰** 或右键托盘图标打开设置。可选四档大小、左下或右下停靠、独立桌面显示、动效和音效。
 4. 想让她随客户端出现，打开 **绑定千问启动** 或 **绑定 Qoder 启动**。此选项会将程序复制到当前用户的本地目录，并在登录时启动守护程序。
@@ -94,7 +94,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 .\qoder-desktop-pet\build.ps1
 ```
 
-合集位于 `dist\v1.0.2\`。用 `Get-FileHash .\QwenLady-All-v1.0.2.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.2/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
+合集位于 `dist\v1.0.3\`。用 `Get-FileHash .\QwenLady-All-v1.0.3.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.3/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
 
 <details>
 <summary><b>调试参数与反馈</b></summary>
@@ -111,7 +111,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 | `--watch` / `--unbind` | 启动守护或取消绑定 |
 | `--diagnostic` | 写入启动诊断日志 |
 
-[反馈问题](https://github.com/hrh20060824-stack/qwen-desktop-pet/issues/new) 时请说明系统版本、客户端版本、所用挂件版本和复现步骤。请勿上传完整日志、账号缓存或未经遮挡的个人信息。
+[反馈问题](https://github.com/wenhe824/qwen-desktop-pet/issues/new) 时请说明系统版本、客户端版本、所用挂件版本和复现步骤。请勿上传完整日志、账号缓存或未经遮挡的个人信息。
 
 </details>
 
@@ -121,7 +121,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 
 | 内容 | 许可与来源 |
 | --- | --- |
-| 程序代码 | 雯何（hrh20060824-stack），[MIT 许可全文](LICENSE) |
+| 程序代码 | 雯何（wenhe824），[MIT 许可全文](LICENSE) |
 | 原始角色形象 | [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597)，原始权利归相应权利人 |
 | 设定图补全部分 | [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) · [协议全文](LICENSES/CC-BY-NC-SA-4.0.txt) |
 | 本项目立绘与预览 | [美术素材来源、改动和使用范围](ASSETS.md) |

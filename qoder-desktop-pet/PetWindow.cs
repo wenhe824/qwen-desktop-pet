@@ -23,8 +23,8 @@ using MediaBrushes = System.Windows.Media.Brushes;
 
 [assembly: AssemblyTitle("千问大小姐 · Qoder版")]
 [assembly: AssemblyProduct("千问大小姐")]
-[assembly: AssemblyVersion("1.0.2.0")]
-[assembly: AssemblyFileVersion("1.0.2.0")]
+[assembly: AssemblyVersion("1.0.3.0")]
+[assembly: AssemblyFileVersion("1.0.3.0")]
 
 internal sealed class PetWindow : Window
 {

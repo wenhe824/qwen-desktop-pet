@@ -11,7 +11,7 @@ internal sealed class AboutWindow : Window
 {
     private const string BiliUrl = "https://www.bilibili.com/video/BV1bARXBYEZz/";
     private const string PixivUrl = "https://www.pixiv.net/artworks/148186519";
-    private const string ProjectUrl = "https://github.com/hrh20060824-stack/qwen-desktop-pet";
+    private const string ProjectUrl = "https://github.com/wenhe824/qwen-desktop-pet";
     private static readonly Assembly Build = typeof(AboutWindow).Assembly;
     private static readonly string[] Files = { null, "LICENSE", "ASSETS.md", "THIRD_PARTY_NOTICES.md", "CC-BY-NC-SA-4.0.txt" };
 
@@ -38,7 +38,7 @@ internal sealed class AboutWindow : Window
             view = (Grid)XamlReader.Load(stream);
         var title = (AssemblyTitleAttribute)Attribute.GetCustomAttribute(Build, typeof(AssemblyTitleAttribute));
         ((TextBlock)view.FindName("Product")).Text = title.Title;
-        ((TextBlock)view.FindName("Version")).Text = "v" + Build.GetName().Version.ToString(3) + "    ·    雯何  /  hrh20060824-stack";
+        ((TextBlock)view.FindName("Version")).Text = "v" + Build.GetName().Version.ToString(3) + "    ·    雯何  /  wenhe824";
         var topics = (ListBox)view.FindName("Topics");
         var document = (TextBox)view.FindName("Document");
         topics.SelectionChanged += delegate

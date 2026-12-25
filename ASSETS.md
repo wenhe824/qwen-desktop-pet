@@ -48,4 +48,4 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
 原始角色权利仍归相应权利人。请勿仅凭仓库的 MIT 标识推断可商用角色或立绘。只需复用代码时，请替换为自行创作或已获得相应授权的素材。
 
 如需更正署名或反馈权利问题，请附上涉及文件和原作链接。
-https://github.com/hrh20060824-stack/qwen-desktop-pet/issues/new
+https://github.com/wenhe824/qwen-desktop-pet/issues/new

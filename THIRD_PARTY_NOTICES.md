@@ -2,7 +2,7 @@
 
 ## 代码与运行环境
 
-本项目代码由雯何（hrh20060824-stack）按 MIT 许可发布。分发代码或实质性部分时请保留版权声明和许可全文。完整文本见 LICENSE，两个 EXE 也内嵌了该文本。
+本项目代码由雯何（wenhe824）按 MIT 许可发布。分发代码或实质性部分时请保留版权声明和许可全文。完整文本见 LICENSE，两个 EXE 也内嵌了该文本。
 
 程序使用 Windows 提供的 .NET Framework、WPF、UI Automation 和系统接口。千问版的文字识别使用 Windows OCR。安装包不附带这些系统组件。
 
