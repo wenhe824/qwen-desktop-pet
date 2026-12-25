@@ -8,7 +8,7 @@
 
 ## 角色与设定
 
-- ZipZipPipe（胖次狐）提供角色原设的创作来源。https://space.bilibili.com/4168597
+- ZipZipPipe提供角色原设的创作来源。https://space.bilibili.com/4168597
 - lmy414/ai-chan-sheets 的第 05 项为角色造型参考。https://github.com/lmy414/ai-chan-sheets
 
 原作者声明及出处

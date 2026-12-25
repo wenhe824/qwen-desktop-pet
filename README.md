@@ -10,7 +10,7 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-417cc5)
 [![Code MIT](https://img.shields.io/badge/Code-MIT-446e82)](LICENSE)
 
-[**下载千问版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.3/QwenLady-Qianwen-v1.0.3.exe)　·　[**下载 Qoder 版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.3/QwenLady-Qoder-v1.0.3.exe)　·　[**双版本合集**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.3/QwenLady-All-v1.0.3.zip)
+[**下载千问版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.4/QwenLady-Qianwen-v1.0.4.exe)　·　[**下载 Qoder 版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.4/QwenLady-Qoder-v1.0.4.exe)　·　[**双版本合集**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.4/QwenLady-All-v1.0.4.zip)
 
 ![千问大小姐的千问额度页、Qoder 额度页和千言问语台词页](docs/preview.png)
 
@@ -94,7 +94,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 .\qoder-desktop-pet\build.ps1
 ```
 
-合集位于 `dist\v1.0.3\`。用 `Get-FileHash .\QwenLady-All-v1.0.3.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.3/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
+合集位于 `dist\v1.0.4\`。用 `Get-FileHash .\QwenLady-All-v1.0.4.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.4/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
 
 <details>
 <summary><b>调试参数与反馈</b></summary>
@@ -122,14 +122,14 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 | 内容 | 许可与来源 |
 | --- | --- |
 | 程序代码 | 雯何（wenhe824），[MIT 许可全文](LICENSE) |
-| 原始角色形象 | [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597)，原始权利归相应权利人 |
+| 原始角色形象 | [ZipZipPipe](https://space.bilibili.com/4168597)，原始权利归相应权利人 |
 | 设定图补全部分 | [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) · [协议全文](LICENSES/CC-BY-NC-SA-4.0.txt) |
 | 本项目立绘与预览 | [美术素材来源、改动和使用范围](ASSETS.md) |
 | 设计参考与运行环境 | [第三方声明及致谢](THIRD_PARTY_NOTICES.md) |
 
 ### 原作者公开声明
 
-ZipZipPipe（胖次狐）在 [B 站《“亿万”身家的她们》](https://www.bilibili.com/video/BV1bARXBYEZz/) 简介中写道：
+ZipZipPipe在 [B 站《“亿万”身家的她们》](https://www.bilibili.com/video/BV1bARXBYEZz/) 简介中写道：
 
 > 总之我的图都是开源的……想拿去再创作什么的我也无所谓了。
 
