@@ -10,7 +10,7 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-417cc5)
 [![Code MIT](https://img.shields.io/badge/Code-MIT-446e82)](LICENSE)
 
-[**下载千问版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.0/QwenLady-Qianwen-v1.0.0.exe)　·　[**下载 Qoder 版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.0/QwenLady-Qoder-v1.0.0.exe)　·　[**双版本合集**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.0/QwenLady-All-v1.0.0.zip)
+[**下载千问版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.1/QwenLady-Qianwen-v1.0.1.exe)　·　[**下载 Qoder 版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.1/QwenLady-Qoder-v1.0.1.exe)　·　[**双版本合集**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.1/QwenLady-All-v1.0.1.zip)
 
 ![千问大小姐的千问额度页、Qoder 额度页和千言问语台词页](docs/preview.png)
 
@@ -90,7 +90,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 .\qoder-desktop-pet\build.ps1
 ```
 
-合集位于 `dist\v1.0.0\`。用 `Get-FileHash .\QwenLady-All-v1.0.0.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.0/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
+合集位于 `dist\v1.0.1\`。用 `Get-FileHash .\QwenLady-All-v1.0.1.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.1/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
 
 <details>
 <summary><b>调试参数与反馈</b></summary>
@@ -113,6 +113,21 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 
 ## 署名与许可
 
-- **代码**采用 [MIT 许可](LICENSE)。角色形象、立绘及包含立绘的预览图不在 MIT 授权范围内。
-- 角色设计参考 [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597) 的作品及 [lmy414/ai-chan-sheets 设定图集](https://github.com/lmy414/ai-chan-sheets)。本项目通过 AI 辅助生成待机立绘并编辑表情，统一裁切和对齐。设定图集对补全部分标注 CC BY-NC-SA 4.0，原始角色权利归相应权利人。本项目作非商业同人交流使用。
-- 千问、Qwen、Qoder 等名称及标识归各自权利人所有。项目与官方无隶属关系。
+在两个版本的 **设置 → 关于与开源许可** 中，均可离线查阅项目说明、隐私说明、两份许可正文、素材记录和第三方致谢。单独下载 EXE 也包含这些内容。
+
+| 内容 | 许可与来源 |
+| --- | --- |
+| 程序代码 | 雯何（hrh20060824-stack），[MIT 许可全文](LICENSE) |
+| 原始角色形象 | [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597)，原始权利归相应权利人 |
+| 设定图补全部分 | [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) · [协议全文](LICENSES/CC-BY-NC-SA-4.0.txt) |
+| 本项目立绘与预览 | [美术素材来源、改动和使用范围](ASSETS.md) |
+| 设计参考与运行环境 | [第三方声明及致谢](THIRD_PARTY_NOTICES.md) |
+
+**MIT 许可只覆盖代码。** 原始角色、立绘及预览中的角色形象不在 MIT 授权范围内。本项目为非商业同人作品，未确认原作者对本项目另行授予的分发或商用许可。复用程序时可替换为自己的素材。
+
+<details>
+<summary>查看「关于与开源许可」窗口</summary>
+
+<img src="docs/about.png" width="620" alt="千问大小姐的项目、隐私和许可说明窗口">
+
+</details>

@@ -1,4 +1,4 @@
-﻿param([string]$Version = '1.0.0')
+﻿param([string]$Version = '1.0.1')
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Use a numeric x.y.z version' }
 $root = Split-Path -Parent $PSScriptRoot
@@ -19,7 +19,7 @@ foreach ($entry in @(@('qwen','Qianwen'), @('qoder','Qoder'))) {
     $items += $file
 }
 $zip = Join-Path $out "QwenLady-All-v$Version.zip"
-Compress-Archive -LiteralPath ($items + @((Join-Path $root 'LICENSE'), (Join-Path $root 'README.md'), (Join-Path $root 'docs'))) -DestinationPath $zip -Force
+Compress-Archive -LiteralPath ($items + @((Join-Path $root 'LICENSE'), (Join-Path $root 'README.md'), (Join-Path $root 'docs'), (Join-Path $root 'ASSETS.md'), (Join-Path $root 'THIRD_PARTY_NOTICES.md'), (Join-Path $root 'LICENSES'))) -DestinationPath $zip -Force
 $items += $zip
 $items | ForEach-Object {
     (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + (Split-Path $_ -Leaf)

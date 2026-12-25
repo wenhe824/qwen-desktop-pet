@@ -23,8 +23,8 @@ using MediaBrushes = System.Windows.Media.Brushes;
 
 [assembly: AssemblyTitle("千问大小姐 · 千问版")]
 [assembly: AssemblyProduct("千问大小姐")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 internal sealed class PetWindow : Window
 {
@@ -1663,6 +1663,7 @@ internal static class QwenWatcher
 
     internal static int SelfTest()
     {
+        if (!AboutWindow.CheckResources()) return 13;
         var retry = new LaunchRetry();
         if (retry.ShouldAttempt(false, false, 0) || !retry.ShouldAttempt(true, false, 0)) return 1;
         retry.RecordAttempt(false, 0);
