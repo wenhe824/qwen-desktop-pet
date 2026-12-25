@@ -1,0 +1,285 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+      TextElement.FontFamily="Microsoft YaHei UI, Segoe UI">
+    <Grid.Resources>
+        <Style x:Key="Pill" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Foreground" Value="#434E8C"/>
+            <Setter Property="Background" Value="#EEF1FD"/>
+            <Setter Property="BorderBrush" Value="#FFD2DAF7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="9" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#7C8CEB"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.74"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.48"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NavBtn" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Foreground" Value="#6372C2"/>
+            <Setter Property="Background" Value="#F5F7FE"/>
+            <Setter Property="BorderBrush" Value="#FFD7DEF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="21"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavSurface" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavSurface" Property="BorderBrush" Value="#7C8CEB"/>
+                                <Setter TargetName="NavSurface" Property="Background" Value="#FFFFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="NavSurface" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ToolBtn" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Foreground" Value="#485496"/>
+            <Setter Property="Background" Value="#F8F9FF"/>
+            <Setter Property="BorderBrush" Value="#FF9EACEB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Width" Value="26"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ToolSurface" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ToolSurface" Property="Background" Value="#FFFFFFFF"/>
+                                <Setter TargetName="ToolSurface" Property="BorderBrush" Value="#6374D1"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ToolSurface" Property="Opacity" Value="0.72"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Resources>
+
+    <!-- 喵言喵语风格：椭圆柔光思考气泡 + 双圆点尾巴 -->
+    <Grid x:Name="BubbleContainer" Width="314" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+          Margin="0,0,0,152" Visibility="Collapsed" RenderTransformOrigin="0.5,1">
+        <Grid.RenderTransform>
+            <ScaleTransform x:Name="BubbleScale" ScaleX="1" ScaleY="1"/>
+        </Grid.RenderTransform>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border x:Name="Bubble" Grid.Row="0" Width="306" Padding="20,16,20,13"
+                Margin="0,18,0,0" HorizontalAlignment="Center"
+                BorderBrush="#FF8A99ED" BorderThickness="2" CornerRadius="36">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FAFFFFFF" Offset="0"/>
+                    <GradientStop Color="#FAF1F4FF" Offset="0.55"/>
+                    <GradientStop Color="#FAE2E8FF" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect Color="#4A58B0" BlurRadius="18" ShadowDepth="2" Opacity="0.24"/>
+            </Border.Effect>
+            <StackPanel>
+                <!-- 标题栏 -->
+                <Grid Margin="0,0,0,8">
+                    <TextBlock x:Name="BubbleTitle" Text="✦ 千问 额度 ✧" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" Foreground="#4E5EB8" FontSize="15" FontWeight="Bold"/>
+                    <Button x:Name="CloseBubble" Content="×" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Width="24" Height="22" FontSize="15" Foreground="#7480BD"
+                            FocusVisualStyle="{x:Null}"
+                            Background="Transparent" BorderThickness="0" Cursor="Hand"
+                            AutomationProperties.Name="收起气泡"/>
+                </Grid>
+
+                <!-- 第1页：千问额度 -->
+                <StackPanel x:Name="QuotaPage">
+                    <Grid Margin="0,2,0,5">
+                        <TextBlock x:Name="QuotaLabel" Text="限额剩余" VerticalAlignment="Bottom" Foreground="#5663A8"
+                                   FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                        <TextBlock x:Name="QuotaValue" Text="—" HorizontalAlignment="Right"
+                                   Foreground="#4F62D4" FontSize="24" FontWeight="Bold"/>
+                    </Grid>
+                    <Grid x:Name="QuotaTrack" Height="9" Margin="0,0,0,7" ClipToBounds="True">
+                        <Border Background="#FFD7DEF6" CornerRadius="4.5"/>
+                        <Border x:Name="QuotaFill" CornerRadius="4.5" HorizontalAlignment="Left" Width="0" ClipToBounds="True">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="#5E78F8" Offset="0"/>
+                                    <GradientStop Color="#8778FF" Offset="0.55"/>
+                                    <GradientStop Color="#B98FF7" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border x:Name="QuotaShimmer" Width="54" HorizontalAlignment="Left" Opacity="0.5">
+                                <Border.RenderTransform>
+                                    <TranslateTransform x:Name="ShimmerShift" X="-60"/>
+                                </Border.RenderTransform>
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#00FFFFFF" Offset="0"/>
+                                        <GradientStop Color="#CCFFFFFF" Offset="0.5"/>
+                                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                        </Border>
+                    </Grid>
+                    <TextBlock x:Name="QuotaDetails" Text="打开千问后会自动读取额度；读不到时点右上角「我的积分」保持面板可见。"
+                               Foreground="#56629E" FontSize="11.5" TextAlignment="Center" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="QuotaStatus" Foreground="#6D63B0" FontSize="11" TextAlignment="Center"
+                               TextWrapping="Wrap" Margin="0,3,0,0"/>
+
+                    <!-- 可展开的轻量手动记录输入条 -->
+                    <StackPanel x:Name="ManualRow" Orientation="Horizontal" HorizontalAlignment="Center"
+                                Margin="0,7,0,0" Visibility="Collapsed">
+                        <TextBox x:Name="ManualInput" Width="136" Height="25" Padding="6,3" FontSize="11.5"
+                                 VerticalContentAlignment="Center" BorderBrush="#9EACEB" BorderThickness="1"
+                                 Background="#FFFFFF" Foreground="#323B6E"
+                                 ToolTip="输入剩余比例（如 68）或 剩余/总额（如 1200/2000）"/>
+                        <Button x:Name="ManualApply" Content="记下" Style="{StaticResource Pill}"
+                                Background="#5A69CA" BorderBrush="#5A69CA" Foreground="White"
+                                Padding="10,3" Margin="5,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,9,0,2">
+                        <Button x:Name="SyncQuota" Content="同步窗口" Style="{StaticResource Pill}"
+                                Background="#5666C7" BorderBrush="#5666C7" Foreground="White" Margin="0,0,5,0"/>
+                        <Button x:Name="ToggleManual" Content="记一笔" Style="{StaticResource Pill}" Margin="0,0,5,0"/>
+                        <Button x:Name="OpenOfficial" Content="千问 ↗" Style="{StaticResource Pill}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- 第2页：千问娘台词 -->
+                <StackPanel x:Name="TalkPage" Visibility="Collapsed">
+                    <TextBlock x:Name="TalkText" TextWrapping="Wrap" MinHeight="56" TextAlignment="Center"
+                               Foreground="#353E75" FontSize="15.5" FontWeight="SemiBold" LineHeight="23"
+                               Margin="4,4,4,4"/>
+                    <TextBlock Text="点点大小姐，再聊一句" HorizontalAlignment="Center"
+                               Foreground="#7B86BA" FontSize="10.5" Margin="0,0,0,8"/>
+                    <Button x:Name="NextLine" Content="换一句" Style="{StaticResource Pill}" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- 底部翻页器：< 1 / 2 > -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                    <Button x:Name="PrevPage" Content="‹" Style="{StaticResource NavBtn}"/>
+                    <TextBlock x:Name="PageIndicator" Text="1 / 2" VerticalAlignment="Center"
+                               Foreground="#7A85BA" FontSize="10.5" Margin="9,0"/>
+                    <Button x:Name="NextPage" Content="›" Style="{StaticResource NavBtn}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 思考泡泡尾巴两点 -->
+        <Grid x:Name="BubbleDots" Grid.Row="1" Width="36" Height="34" HorizontalAlignment="Center" Margin="0,4,0,0">
+            <Ellipse Width="22" Height="15" HorizontalAlignment="Center" VerticalAlignment="Top"
+                     Fill="#FFF3F5FF" Stroke="#FF8A99ED" StrokeThickness="2">
+                <Ellipse.Effect>
+                    <DropShadowEffect Color="#4A58B0" BlurRadius="8" ShadowDepth="1" Opacity="0.18"/>
+                </Ellipse.Effect>
+            </Ellipse>
+            <Ellipse Width="13" Height="10" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="4,0,0,2"
+                     Fill="#FFF3F5FF" Stroke="#FF8A99ED" StrokeThickness="2"/>
+        </Grid>
+    </Grid>
+
+    <!-- 底部角色交互区：idle / proud / sad 三套表情 + 拖动 + 悬停工具栏 + 粒子特效 -->
+    <Grid x:Name="PetArea" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0" Background="Transparent">
+        <Border x:Name="Mascot" Width="128" Height="134" Background="Transparent"
+                Cursor="Hand" ToolTip="点击看额度 / 换台词 · 拖动可移动位置 · 右键打开设置"
+                AutomationProperties.Name="千问娘">
+            <Grid>
+                <Grid x:Name="PortraitGroup" RenderTransformOrigin="0.5,1">
+                    <Grid.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="PortraitScale" ScaleX="1" ScaleY="1"/>
+                            <RotateTransform x:Name="PortraitRotate" Angle="0"/>
+                            <TranslateTransform x:Name="PortraitTranslate" X="0" Y="0"/>
+                        </TransformGroup>
+                    </Grid.RenderTransform>
+                    <Image x:Name="PortraitIdle" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Opacity="1"/>
+                    <Image x:Name="PortraitProud" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Opacity="0"/>
+                    <Image x:Name="PortraitSad" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Opacity="0"/>
+                </Grid>
+
+                <!-- 状态小特效：思考 / 星光 / 爱心 / 汗滴 -->
+                <Border x:Name="EffectThinking" HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Margin="2,24,0,0" Padding="6,2" Background="#F4FFFFFF" BorderBrush="#8A99ED"
+                        BorderThickness="1.5" CornerRadius="9" Visibility="Collapsed" IsHitTestVisible="False">
+                    <TextBlock Text="•••" FontSize="11" FontWeight="Bold" Foreground="#4E5EB8"/>
+                </Border>
+                <TextBlock x:Name="EffectSparkle" Text="✦" FontSize="20" FontWeight="Bold"
+                           Foreground="#8274FF" HorizontalAlignment="Right" VerticalAlignment="Top"
+                           Margin="0,16,6,0" Visibility="Collapsed" IsHitTestVisible="False">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#A999FF" BlurRadius="8" ShadowDepth="0" Opacity="0.8"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="EffectHeart" Text="♥" FontSize="18" FontWeight="Bold"
+                           Foreground="#EC7AA8" HorizontalAlignment="Right" VerticalAlignment="Top"
+                           Margin="0,14,10,0" Visibility="Collapsed" IsHitTestVisible="False">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#F59EC2" BlurRadius="8" ShadowDepth="0" Opacity="0.8"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="EffectTear" Text="💧" FontSize="14"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Margin="0,18,14,0" Visibility="Collapsed" IsHitTestVisible="False"/>
+            </Grid>
+        </Border>
+
+        <!-- 悬停浮现的右侧工具按钮（••• / ☰） -->
+        <StackPanel x:Name="WidgetTools" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="0,14,4,0" Opacity="0" IsHitTestVisible="False">
+            <Button x:Name="ToggleBubbleTool" Content="•••" Style="{StaticResource ToolBtn}"
+                    ToolTip="展开 / 收起气泡" Margin="0,0,0,6"/>
+            <Button x:Name="MenuTool" Content="☰" Style="{StaticResource ToolBtn}"
+                    ToolTip="打开设置面板"/>
+        </StackPanel>
+    </Grid>
+</Grid>
