@@ -10,7 +10,7 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-417cc5)
 [![Code MIT](https://img.shields.io/badge/Code-MIT-446e82)](LICENSE)
 
-[**下载千问版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.1/QwenLady-Qianwen-v1.0.1.exe)　·　[**下载 Qoder 版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.1/QwenLady-Qoder-v1.0.1.exe)　·　[**双版本合集**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.1/QwenLady-All-v1.0.1.zip)
+[**下载千问版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.2/QwenLady-Qianwen-v1.0.2.exe)　·　[**下载 Qoder 版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.2/QwenLady-Qoder-v1.0.2.exe)　·　[**双版本合集**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.2/QwenLady-All-v1.0.2.zip)
 
 ![千问大小姐的千问额度页、Qoder 额度页和千言问语台词页](docs/preview.png)
 
@@ -32,6 +32,10 @@
 千问版的进度条取两项限额中**剩余较少的一项**。例如 5 小时已用 12%、7 天已用 32%，条上显示剩余 68%。积分余额单独列出。
 
 ## 第一次使用
+
+**只需下载对应的一个 EXE。** 适用于 Windows 10 / 11 x64，使用系统的 .NET Framework 4.8 和 WPF。立绘、界面和许可文件已内嵌，无需源码、额外素材包或开发工具。
+
+默认只在客户端窗口处于前台时显示。千问版识别默认安装路径 `%LOCALAPPDATA%\Programs\QianwenApp\qianwen.exe`。只想用桌宠时，可右键托盘图标进入设置，关闭「仅在千问窗口内显示」或「仅在 Qoder 窗口内显示」。自动读取额度仍需对应客户端和有效的本地数据。
 
 1. 打开并登录对应客户端。从 [正式版本页](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/latest) 下载匹配的 EXE，或解压合集。请核对来源和校验值，发布文件未做代码签名。
 2. 双击运行，切回客户端。把鼠标放到大小姐身上看额度，继续点击切换台词。默认移开约 6.5 秒后收起气泡。
@@ -90,7 +94,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 .\qoder-desktop-pet\build.ps1
 ```
 
-合集位于 `dist\v1.0.1\`。用 `Get-FileHash .\QwenLady-All-v1.0.1.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.1/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
+合集位于 `dist\v1.0.2\`。用 `Get-FileHash .\QwenLady-All-v1.0.2.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.2/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
 
 <details>
 <summary><b>调试参数与反馈</b></summary>
@@ -123,11 +127,24 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 | 本项目立绘与预览 | [美术素材来源、改动和使用范围](ASSETS.md) |
 | 设计参考与运行环境 | [第三方声明及致谢](THIRD_PARTY_NOTICES.md) |
 
-**MIT 许可只覆盖代码。** 原始角色、立绘及预览中的角色形象不在 MIT 授权范围内。本项目为非商业同人作品，未确认原作者对本项目另行授予的分发或商用许可。复用程序时可替换为自己的素材。
+### 原作者公开声明
+
+ZipZipPipe（胖次狐）在 [B 站《“亿万”身家的她们》](https://www.bilibili.com/video/BV1bARXBYEZz/) 简介中写道：
+
+> 总之我的图都是开源的……想拿去再创作什么的我也无所谓了。
+
+在 [Pixiv《AI娘化》](https://www.pixiv.net/artworks/148186519) 的作品说明中，作者写道：
+
+> 作为保存用，方便所有人取用，需要标注作者，不可商用。
+
+本项目署名原作者，免费提供非商业同人挂件。上述表述支持取用与再创作，未专门说明将衍生立绘嵌入公开下载的 EXE 或单独分发素材包的许可范围。作者在[《大AI和小AI们》](https://www.bilibili.com/video/BV1tE9XBbErS/)中提及 Qwen，其中关于鲸鱼娘的 CC 声明仅针对 DeepSeek 形象。
+
+**MIT 许可只覆盖代码。** 请勿据此推断可以商用或再分发角色立绘。原文链接也可在「设置 → 关于与开源许可 → 美术素材」中打开。
 
 <details>
 <summary>查看「关于与开源许可」窗口</summary>
 
+<img src="docs/sources.png" width="620" alt="原作者声明和 B 站、Pixiv 出处按钮">
 <img src="docs/about.png" width="620" alt="千问大小姐的项目、隐私和许可说明窗口">
 
 </details>

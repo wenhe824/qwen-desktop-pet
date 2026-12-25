@@ -1,5 +1,22 @@
 # 千问大小姐 · 美术素材说明
 
+## 原作者公开声明
+
+ZipZipPipe（胖次狐）在以下作品简介中说明了图片的使用条件。引号内为原文摘录。
+
+B 站《“亿万”身家的她们》 · UID 4168597
+“总之我的图都是开源的” …… “想拿去再创作什么的我也无所谓了。”
+https://www.bilibili.com/video/BV1bARXBYEZz/
+
+Pixiv《AI娘化》 · 用户 18604994
+“作为保存用，方便所有人取用，需要标注作者，不可商用。”
+https://www.pixiv.net/artworks/148186519
+
+本项目署名原作者，免费提供非商业同人挂件。上述声明支持取用和再创作，未具体说明将立绘打包进公开下载的 EXE 或单独分发素材包的授权范围。
+
+作者在《大AI和小AI们》中将 Qwen 列入拟人角色。简介中关于鲸鱼娘的 CC BY-NC-SA 4.0 声明针对 DeepSeek 形象，不能据此认定千问角色原设也适用该协议。
+https://www.bilibili.com/video/BV1tE9XBbErS/
+
 ## 来源与修改
 
 角色原设参考 ZipZipPipe（胖次狐）的作品。作者主页
@@ -17,7 +34,7 @@ https://github.com/lmy414/ai-chan-sheets/blob/bcf30a72ca3aa8feabaf7455ffd438ec06
 
 - qwen-idle.png（QwenIdle.png）由项目使用 ImageGen 辅助生成，保留侧辫、小帽、白领和蓝色吊坠等角色特征。
 - qwen-proud.png（QwenProud.png）和 qwen-sad.png（QwenSad.png）在待机图基础上编辑表情，合成面部区域，统一裁切、透明边缘和底部对齐。
-- docs/preview.png、docs/interaction.gif、docs/qwen-settings.png 和 docs/qoder-settings.png 使用项目界面、上述立绘及示例数据制作。docs/about.png 展示许可窗口。
+- docs/preview.png、docs/interaction.gif、docs/qwen-settings.png 和 docs/qoder-settings.png 使用项目界面、上述立绘及示例数据制作。docs/about.png 和 docs/sources.png 展示许可窗口。
 
 ## 使用范围
 
@@ -28,7 +45,7 @@ https://github.com/lmy414/ai-chan-sheets/blob/bcf30a72ca3aa8feabaf7455ffd438ec06
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
 
-原始角色权利仍归相应权利人。项目未确认原作者对本项目另行授予的分发或商用许可。请勿仅凭仓库的 MIT 标识推断可商用角色或立绘。只需复用代码时，请替换为自行创作或已获得相应授权的素材。
+原始角色权利仍归相应权利人。请勿仅凭仓库的 MIT 标识推断可商用角色或立绘。只需复用代码时，请替换为自行创作或已获得相应授权的素材。
 
 如需更正署名或反馈权利问题，请附上涉及文件和原作链接。
 https://github.com/hrh20060824-stack/qwen-desktop-pet/issues/new

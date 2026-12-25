@@ -11,7 +11,12 @@
 - ZipZipPipe（胖次狐）提供角色原设的创作来源。https://space.bilibili.com/4168597
 - lmy414/ai-chan-sheets 的第 05 项为角色造型参考。https://github.com/lmy414/ai-chan-sheets
 
-立绘生成过程、文件清单与授权范围见 ASSETS.md。上游设定图补全部分使用 CC BY-NC-SA 4.0，协议全文随附在 LICENSES/CC-BY-NC-SA-4.0.txt。
+原作者声明及出处
+
+- B 站《“亿万”身家的她们》谈及再创作。https://www.bilibili.com/video/BV1bARXBYEZz/
+- Pixiv《AI娘化》要求署名、不可商用。https://www.pixiv.net/artworks/148186519
+
+两处原文均未单独说明软件打包或素材再分发。摘录、立绘制作过程和使用范围见 ASSETS.md。上游设定图补全部分使用 CC BY-NC-SA 4.0，协议全文随附在 LICENSES/CC-BY-NC-SA-4.0.txt。
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 ## 设计参考

@@ -65,8 +65,10 @@
                TextBlock.LineHeight="23" TextBlock.LineStackingStrategy="BlockLineHeight" AutomationProperties.Name="文档正文"/>
     </Border>
     <DockPanel Grid.Row="3" Margin="0,16,0,0" LastChildFill="False">
-      <Button x:Name="Project" Content="GitHub 项目 ↗" DockPanel.Dock="Left"/>
-      <Button x:Name="Close" Content="关闭" Background="#5666C7" Foreground="White" DockPanel.Dock="Right" Padding="24,8"/>
+      <Button x:Name="Project" Content="GitHub ↗" Padding="9,8" DockPanel.Dock="Left"/>
+      <Button x:Name="BiliSource" Content="B 站原文 ↗" DockPanel.Dock="Left" Padding="8,8" Margin="6,0,0,0"/>
+      <Button x:Name="PixivSource" Content="Pixiv 原文 ↗" DockPanel.Dock="Left" Padding="8,8" Margin="6,0,0,0"/>
+      <Button x:Name="Close" Content="关闭" Background="#5666C7" Foreground="White" DockPanel.Dock="Right" Padding="15,8"/>
     </DockPanel>
   </Grid>
 </Grid>
