@@ -21,6 +21,11 @@ using MediaColor = System.Windows.Media.Color;
 using MediaBrush = System.Windows.Media.Brush;
 using MediaBrushes = System.Windows.Media.Brushes;
 
+[assembly: AssemblyTitle("千问大小姐 · 千问版")]
+[assembly: AssemblyProduct("千问大小姐")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+
 internal sealed class PetWindow : Window
 {
     private readonly Grid view;
@@ -93,7 +98,7 @@ internal sealed class PetWindow : Window
     internal PetWindow(bool openSettings = false)
     {
         settings = PetSettings.Load();
-        Title = "千问娘 ·千问随窗挂件";
+        Title = "千问大小姐 · 千问随窗挂件";
         Width = HostWindow.LogicalWindowWidth;
         Height = HostWindow.WindowHeightFor(settings.CharacterSize);
         WindowStyle = WindowStyle.None;
@@ -168,7 +173,7 @@ internal sealed class PetWindow : Window
         {
             tray = new Forms.NotifyIcon
             {
-                Text = "千问娘 · 等待 千问",
+                Text = "千问大小姐 · 等待 千问",
                 Icon = PetMedia.CreateTrayIcon(trayPng),
                 ContextMenuStrip = trayMenu,
                 Visible = true
@@ -247,7 +252,7 @@ internal sealed class PetWindow : Window
 
         if (settings.HostWindowOnly && host == IntPtr.Zero && !Program.Diagnosing)
         {
-            tray.ShowBalloonTip(3500, "千问娘已在系统托盘待命",
+            tray.ShowBalloonTip(3500, "千问大小姐已在系统托盘待命",
                 "检测到千问尚未打开；打开千问后会自动贴窗显示，也可双击托盘切到桌面模式。",
                 Forms.ToolTipIcon.Info);
         }
@@ -585,11 +590,11 @@ internal sealed class PetWindow : Window
     private Forms.ContextMenuStrip BuildTrayMenu()
     {
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("显示 / 唤回千问娘", null, delegate { RecallWidget(); });
+        menu.Items.Add("显示 / 唤回千问大小姐", null, delegate { RecallWidget(); });
         menu.Items.Add("设置…", null, delegate { OpenSettings(); });
         menu.Items.Add("打开千问查看积分", null, delegate { OpenUsagePage(); });
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("退出千问娘", null, delegate { Application.Current.Shutdown(); });
+        menu.Items.Add("退出千问大小姐", null, delegate { Application.Current.Shutdown(); });
         return menu;
     }
 
@@ -688,7 +693,7 @@ internal sealed class PetWindow : Window
         }
         catch (IOException error)
         {
-            Forms.MessageBox.Show(error.Message, "千问娘");
+            Forms.MessageBox.Show(error.Message, "千问大小姐");
         }
         SyncMenuChecks();
     }
@@ -766,7 +771,7 @@ internal sealed class PetWindow : Window
         if (paused)
         {
             if (IsVisible) Hide();
-            tray.Text = "千问娘 · 已暂停";
+            tray.Text = "千问大小姐 · 已暂停";
             UpdateTimerCadence(false, now);
             return;
         }
@@ -801,7 +806,7 @@ internal sealed class PetWindow : Window
             if (host == IntPtr.Zero || !HostWindow.IsQianwen(host))
             {
                 if (IsVisible) Hide();
-                tray.Text = "千问娘 · 等待 千问";
+                tray.Text = "千问大小姐 · 等待 千问";
                 UpdateTimerCadence(false, now);
                 return;
             }
@@ -809,7 +814,7 @@ internal sealed class PetWindow : Window
             if (!HostWindow.IsHostForeground(host))
             {
                 if (IsVisible) Hide();
-                tray.Text = "千问娘 · 等待切回千问";
+                tray.Text = "千问大小姐 · 等待切回千问";
                 UpdateTimerCadence(false, now);
                 return;
             }
@@ -832,12 +837,12 @@ internal sealed class PetWindow : Window
             if (placement.HostTooSmall)
             {
                 if (IsVisible) Hide();
-                tray.Text = "千问娘 · 窗口过小已隐藏";
+                tray.Text = "千问大小姐 · 窗口过小已隐藏";
                 UpdateTimerCadence(false, now);
                 return;
             }
 
-            tray.Text = "千问娘 · 跟随 千问";
+            tray.Text = "千问大小姐 · 跟随 千问";
             if (Topmost != settings.AlwaysOnTop) Topmost = settings.AlwaysOnTop;
             if (!IsVisible) Show();
             ApplyPlacement(placement);
@@ -852,7 +857,7 @@ internal sealed class PetWindow : Window
             double scale = HostWindow.Scale(petHandle);
             activeScale = scale;
             var placement = HostWindow.ComputeDesktopPlacement(petHandle, scale, settings);
-            tray.Text = host != IntPtr.Zero ? "千问娘 · 桌面模式 (千问 已就绪)" : "千问娘 · 桌面模式";
+            tray.Text = host != IntPtr.Zero ? "千问大小姐 · 桌面模式 (千问 已就绪)" : "千问大小姐 · 桌面模式";
             if (Topmost != settings.AlwaysOnTop) Topmost = settings.AlwaysOnTop;
             if (!IsVisible) Show();
             ApplyPlacement(placement);
@@ -1302,7 +1307,7 @@ internal sealed class PetWindow : Window
             value.Text = "—";
             value.Foreground = SolidBrush("#7E87B5");
             details.Text = "打开千问后会自动读取额度；读不到时点右上角「我的积分」保持面板可见。";
-            note.Text = status ?? "尚未读取 额度";
+            note.Text = status ?? "尚未读取额度";
             quotaFill.Width = 0;
             quotaFill.Opacity = 0.25;
             quotaFill.Background = SolidBrush("#9BA5DE");
@@ -1401,7 +1406,7 @@ internal static class QwenWatcher
 
     private static string InstalledPetExePath
     {
-        get { return Path.Combine(WidgetDataDir, "千问娘.exe"); }
+        get { return Path.Combine(WidgetDataDir, "千问大小姐.exe"); }
     }
 
     private sealed class LaunchRetry
@@ -1490,7 +1495,7 @@ internal static class QwenWatcher
         if (settings.Save()) return;
         settings.LinkWithQianwen = previousBinding;
         settings.TargetExePath = previousTarget;
-        throw new IOException("暂时无法保存千问娘设置，请稍后重试。");
+        throw new IOException("暂时无法保存千问大小姐设置，请稍后重试。");
     }
 
     internal static void EnsureWatcherRunning(PetSettings settings)
@@ -1584,20 +1589,20 @@ internal static class QwenWatcher
                     retry.RecordAttempt(true, clock.ElapsedMilliseconds);
             };
             var watcherMenu = new Forms.ContextMenuStrip();
-            watcherMenu.Items.Add("立即打开千问娘", null, delegate { openPet(); });
+            watcherMenu.Items.Add("立即打开千问大小姐", null, delegate { openPet(); });
             watcherMenu.Items.Add("取消绑定千问启动", null, delegate
             {
                 PetSettings current;
                 try
                 {
                     if (!PetSettings.TryLoad(out current))
-                        throw new IOException("暂时无法读取千问娘设置，请稍后重试。");
+                        throw new IOException("暂时无法读取千问大小姐设置，请稍后重试。");
                     DisableBinding(current);
                     Forms.Application.ExitThread();
                 }
                 catch (IOException error)
                 {
-                    Forms.MessageBox.Show(error.Message, "千问娘");
+                    Forms.MessageBox.Show(error.Message, "千问大小姐");
                 }
             });
             watcherMenu.Items.Add(new Forms.ToolStripSeparator());
@@ -1609,7 +1614,7 @@ internal static class QwenWatcher
 
             var watcherTray = new Forms.NotifyIcon
             {
-                Text = "千问娘 · 守护中（等待千问启动）",
+                Text = "千问大小姐 · 守护中（等待千问启动）",
                 Icon = trayIcon,
                 ContextMenuStrip = watcherMenu,
                 Visible = !IsPetInstanceRunning()
@@ -1672,6 +1677,12 @@ internal static class QwenWatcher
         var q3 = QuotaReader.ParseManualInput("75%", DateTimeOffset.Now);
         if (q3 == null || Math.Abs(q3.RemainingPercent - 75.0) > 0.01) return 6;
         const string cachedJson = "{\"expireAt\":1798194955376,\"data\":{\"totalBalance\":800,\"creditsRemain\":true,\"scopes\":[{\"scope\":\"WEEKLY\",\"usedPercent\":100,\"refreshAt\":1798447190000},{\"scope\":\"5H\",\"usedPercent\":0,\"refreshAt\":1798194355437}]}}";
+        foreach (string bad in new[] { "null", "true", "\"unknown\"", "-1", "101", "\"NaN\"" })
+            if (QuotaReader.ParseCachedAccount(cachedJson.Replace("\"usedPercent\":100", "\"usedPercent\":" + bad), 1) != null) return 10;
+        if (QuotaReader.ParseCachedAccount(cachedJson.Replace("\"usedPercent\":100,", ""), 1) != null ||
+            QuotaReader.ParseCachedAccount(cachedJson.Replace("\"totalBalance\":800,", ""), 1) != null ||
+            QuotaReader.ParseCachedAccount(cachedJson, 1798194955376) != null ||
+            QuotaReader.ParseCachedAccount("broken", 1) != null) return 11;
         var q4 = QuotaReader.ParseCachedAccount(cachedJson, 1798194700000);
         if (q4 == null || Math.Abs(q4.RemainingPercent) > 0.01 || !q4.Summary.Contains("积分 800") ||
             !q4.Summary.Contains("5小时已用 0%") || !q4.Summary.Contains("7天已用 100%") || !q4.Summary.Contains("7天重置 ")) return 9;
@@ -1681,7 +1692,7 @@ internal static class QwenWatcher
         var original = new PetSettings
         {
             LinkWithQianwen = true,
-            TargetExePath = @"C:\Test\千问娘.exe",
+            TargetExePath = @"C:\Test\千问大小姐.exe",
             ManualRemainingPercent = 66.5,
             BubblePage = "talk"
         };
@@ -1733,18 +1744,14 @@ internal static class Program
         }
         if (Array.IndexOf(args, "--quota-cache-test") >= 0)
         {
-            string rawJson;
-            bool hasRaw = QuotaReader.TryReadPointsAccount(out rawJson);
             var cached = QuotaReader.ReadCached();
             Console.WriteLine(cached == null ? "No fresh cache" : cached.Summary);
-            Console.WriteLine("RAW=" + (hasRaw ? rawJson : "<none>"));
             Environment.ExitCode = cached == null ? 2 : 0;
             return;
         }
         if (Array.IndexOf(args, "--quota-test") >= 0)
         {
             var host=HostWindow.FindQianwen();
-            Console.WriteLine("Host " + host+" LowIL="+HostWindow.IsLowIntegrityProcess()+" Panel="+QuotaReader.Panel(host)+" fg="+HostWindow.GetForegroundWindow());
             var result = QuotaReader.Read(host, IntPtr.Zero);
             Console.WriteLine(result == null ? "No panel" : result.Summary);
             return;
@@ -1788,10 +1795,10 @@ internal static class Program
         {
             string installed = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "QwenGirlWidget", "千问娘.exe");
+                "QwenGirlWidget", "千问大小姐.exe");
             MessageBox.Show(
-                "当前进程以低权限（Low-IL）运行，Windows 会拦截系统托盘、置顶和跟随 千问。\n\n请改用同目录下的「启动千问娘.cmd」，或直接运行：\n" + installed,
-                "千问娘 · 启动提示",
+                "当前进程以低权限（Low-IL）运行，Windows 会拦截系统托盘、置顶和跟随 千问。\n\n请改用同目录下的「启动千问大小姐.cmd」，或直接运行：\n" + installed,
+                "千问大小姐 · 启动提示",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
             return;
@@ -1811,7 +1818,7 @@ internal static class Program
             catch (Exception error)
             {
                 Trace(error.ToString());
-                MessageBox.Show(error.Message, "千问娘启动失败", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(error.Message, "千问大小姐启动失败", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

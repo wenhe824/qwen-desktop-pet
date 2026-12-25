@@ -195,7 +195,7 @@
                     </StackPanel>
                 </StackPanel>
 
-                <!-- 第2页：千问娘台词 -->
+                <!-- 第2页：千问大小姐台词 -->
                 <StackPanel x:Name="TalkPage" Visibility="Collapsed">
                     <TextBlock x:Name="TalkText" TextWrapping="Wrap" MinHeight="56" TextAlignment="Center"
                                Foreground="#353E75" FontSize="15.5" FontWeight="SemiBold" LineHeight="23"
@@ -232,7 +232,7 @@
     <Grid x:Name="PetArea" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0" Background="Transparent">
         <Border x:Name="Mascot" Width="128" Height="134" Background="Transparent"
                 Cursor="Hand" ToolTip="点击看额度 / 换台词 · 拖动可移动位置 · 右键打开设置"
-                AutomationProperties.Name="千问娘">
+                AutomationProperties.Name="千问大小姐">
             <Grid>
                 <Grid x:Name="PortraitGroup" RenderTransformOrigin="0.5,1">
                     <Grid.RenderTransform>

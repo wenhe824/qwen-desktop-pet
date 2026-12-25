@@ -1,0 +1,25 @@
+name: Windows build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run both self-tests
+        shell: powershell
+        run: ./tools/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QwenLady-Windows-x64
+          path: dist/v*/
+          if-no-files-found: error

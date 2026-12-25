@@ -249,10 +249,14 @@ internal static class QuotaReader
     internal static QianwenQuotaSample ParseCachedAccount(string json, long nowMs)
     {
         if (string.IsNullOrEmpty(json)) return null;
-        var root = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(json);
+        Dictionary<string, object> root;
+        try { root = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(json); }
+        catch (ArgumentException) { return null; }
+        catch (InvalidOperationException) { return null; }
         if (root == null) return null;
-        long expireAt = ToLongValue(root, "expireAt");
-        if (expireAt > 0 && nowMs > expireAt) return null;
+        long expireAt;
+        if (!QuotaFields.OptionalTime(root, "expireAt", out expireAt) ||
+            (expireAt > 0 && nowMs >= expireAt)) return null;
         object dataRaw;
         if (!root.TryGetValue("data", out dataRaw)) return null;
         var data = dataRaw as Dictionary<string, object>;
@@ -269,12 +273,23 @@ internal static class QuotaReader
             var scope = item as Dictionary<string, object>;
             if (scope == null) continue;
             string name = Convert.ToString(scope.ContainsKey("scope") ? scope["scope"] : null, CultureInfo.InvariantCulture);
-            double used = ToDoubleValue(scope, "usedPercent");
-            if (name == "5H") five = used;
-            else if (name == "WEEKLY") { week = used; weekRefresh = ToLongValue(scope, "refreshAt"); }
+            if (name != "5H" && name != "WEEKLY") continue;
+            double used;
+            if (!QuotaFields.Number(scope, "usedPercent", out used) || used > 100) return null;
+            if (name == "5H")
+            {
+                if (five >= 0) return null;
+                five = used;
+            }
+            else
+            {
+                if (week >= 0 || !QuotaFields.OptionalTime(scope, "refreshAt", out weekRefresh)) return null;
+                week = used;
+            }
         }
-        if (five < 0 || week < 0 || five > 100 || week > 100) return null;
-        double balance = ToDoubleValue(data, "totalBalance");
+        double balance;
+        if (five < 0 || week < 0 || !QuotaFields.Number(data, "totalBalance", out balance) || balance >= long.MaxValue)
+            return null;
         string balanceText = balance == Math.Floor(balance)
             ? ((long)balance).ToString(CultureInfo.InvariantCulture)
             : balance.ToString("0.##", CultureInfo.InvariantCulture);
@@ -288,20 +303,7 @@ internal static class QuotaReader
         return new QianwenQuotaSample(100 - Math.Max(five, week), summary, DateTimeOffset.Now, false);
     }
 
-    private static double ToDoubleValue(Dictionary<string, object> values, string key)
-    {
-        object value;
-        if (values == null || !values.TryGetValue(key, out value) || value == null) return 0;
-        try { return Convert.ToDouble(value, CultureInfo.InvariantCulture); }
-        catch (Exception) { return 0; }
-    }
-
-    private static long ToLongValue(Dictionary<string, object> values, string key)
-    {
-        return (long)Math.Round(ToDoubleValue(values, key));
-    }
-
-    internal static bool TryReadPointsAccount(out string json)
+    private static bool TryReadPointsAccount(out string json)
     {
         json = null;
         try

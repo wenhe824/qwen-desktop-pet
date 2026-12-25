@@ -22,7 +22,7 @@ internal sealed class SettingsWindow : Window
     internal SettingsWindow(PetWindow owner)
     {
         this.owner = owner;
-        Title = "千问娘 · 设置";
+        Title = "千问大小姐 · 设置";
         Width = 404;
         SizeToContent = SizeToContent.Height;
         WindowStyle = WindowStyle.None;

@@ -61,7 +61,12 @@ internal static class QuotaReader
                 for (int j = lines.Length - 1; j >= 0; j--)
                 {
                     QoderQuotaSample sample = ParseUsageLogLine(lines[j]);
-                    if (sample != null) return sample;
+                    if (sample != null)
+                    {
+                        var age = DateTimeOffset.Now - sample.ReadAt;
+                        return age >= TimeSpan.FromMinutes(-5) && age < TimeSpan.FromDays(1) ? sample : null;
+                    }
+                    if (lines[j].Contains(UsageSummaryMarker)) return null;
                 }
             }
         }
@@ -98,7 +103,7 @@ internal static class QuotaReader
         int brace = line.IndexOf('{', marker);
         if (brace < 0) return null;
         string json = line.Substring(brace).Trim();
-        DateTimeOffset readAt = DateTimeOffset.Now;
+        DateTimeOffset readAt = DateTimeOffset.MinValue;
         if (line.Length > 0 && line[0] == '[')
         {
             int close = line.IndexOf(']');
@@ -110,6 +115,7 @@ internal static class QuotaReader
                     readAt = parsed.ToLocalTime();
             }
         }
+        if (readAt == DateTimeOffset.MinValue) return null;
         return ParseUsageSummary(json, readAt);
     }
 
@@ -121,8 +127,9 @@ internal static class QuotaReader
         catch (ArgumentException) { return null; }
         catch (InvalidOperationException) { return null; }
         if (root == null) return null;
-        double status = ToDoubleValue(root, "status");
-        if (status > 0 && Math.Abs(status - 200) > 0.5) return null;
+        double status;
+        if (root.ContainsKey("status") && (!QuotaFields.Number(root, "status", out status) ||
+            (status != 0 && status != 200))) return null;
         object usageRaw;
         if (!root.TryGetValue("qoderUsage", out usageRaw)) return null;
         var usage = usageRaw as Dictionary<string, object>;
@@ -131,16 +138,21 @@ internal static class QuotaReader
         if (!usage.TryGetValue("userQuota", out quotaRaw)) return null;
         var quota = quotaRaw as Dictionary<string, object>;
         if (quota == null) return null;
-        double total = ToDoubleValue(quota, "total");
-        double used = ToDoubleValue(quota, "used");
-        double remaining = ToDoubleValue(quota, "remaining");
+        double total, remaining = 0, used = 0;
+        if (!QuotaFields.Number(quota, "total", out total)) return null;
+        bool hasRemaining = quota.ContainsKey("remaining");
+        bool hasUsed = quota.ContainsKey("used");
+        if (hasRemaining && (!QuotaFields.Number(quota, "remaining", out remaining) || remaining > total)) return null;
+        if (hasUsed && (!QuotaFields.Number(quota, "used", out used) || used > total)) return null;
         bool exceeded = ToBoolValue(usage, "isQuotaExceeded");
+        if (!hasRemaining && !hasUsed && !exceeded) return null;
+        if (!hasRemaining) remaining = hasUsed ? total - used : 0;
+        if (total >= long.MaxValue || (exceeded && remaining > 0)) return null;
+        if (hasRemaining && hasUsed && Math.Abs(remaining + used - total) > 0.01) return null;
         double remainingPercent;
         string summary;
         if (total > 0)
         {
-            remaining = Math.Max(0, Math.Min(total, remaining));
-            used = Math.Max(0, Math.Min(total, used));
             remainingPercent = remaining / total * 100.0;
             summary = string.Format(CultureInfo.InvariantCulture,
                 "Credits 剩余 {0} / {1}  ·  已用 {2:0.##}%", FormatNumber(remaining), FormatNumber(total), 100.0 - remainingPercent);
@@ -148,7 +160,8 @@ internal static class QuotaReader
         else
         {
             remainingPercent = 0;
-            summary = exceeded ? "Credits 0 / 0  ·  额度已用尽或无可用额度" : "Credits 暂无数据（0 / 0）";
+            if (!exceeded) return null;
+            summary = "Credits 0 / 0  ·  额度已用尽或无可用额度";
         }
         return new QoderQuotaSample(remainingPercent, summary, readAt, false);
     }
@@ -158,14 +171,6 @@ internal static class QuotaReader
         return value == Math.Floor(value)
             ? ((long)Math.Round(value)).ToString(CultureInfo.InvariantCulture)
             : value.ToString("0.##", CultureInfo.InvariantCulture);
-    }
-
-    private static double ToDoubleValue(Dictionary<string, object> values, string key)
-    {
-        object value;
-        if (values == null || !values.TryGetValue(key, out value) || value == null) return 0;
-        try { return Convert.ToDouble(value, CultureInfo.InvariantCulture); }
-        catch (Exception) { return 0; }
     }
 
     private static bool ToBoolValue(Dictionary<string, object> values, string key)
@@ -189,7 +194,7 @@ internal static class QuotaReader
         RegexOptions.CultureInvariant);
 
     private static readonly Regex CreditsHintRegex = new Regex(
-        @"(credit|credits|积分|额度|用量|剩余|已用|usage|quota|plan)",
+        @"(credit|credits|积分|额度|用量|剩余|已用|usage|quota)",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     private static readonly Regex UsedHintRegex = new Regex(
@@ -247,7 +252,7 @@ internal static class QuotaReader
     {
         if (string.IsNullOrEmpty(text)) return null;
         string normalized = text.Normalize(NormalizationForm.FormKC).Replace(",", "").Trim();
-        if (!CreditsHintRegex.IsMatch(normalized) && !RatioRegex.IsMatch(normalized))
+        if (!CreditsHintRegex.IsMatch(normalized))
             return null;
 
         Match ratio = RatioRegex.Match(normalized);
@@ -255,7 +260,7 @@ internal static class QuotaReader
         {
             double a, b;
             if (TryParseNumber(ratio.Groups["a"].Value, out a) &&
-                TryParseNumber(ratio.Groups["b"].Value, out b) && b > 0 && a >= 0 && a <= b * 2)
+                TryParseNumber(ratio.Groups["b"].Value, out b) && b > 0 && a >= 0 && a <= b)
             {
                 double pct = Math.Max(0, Math.Min(100, (a / b) * 100.0));
                 bool isUsed = UsedHintRegex.IsMatch(normalized) && !RemainingHintRegex.IsMatch(normalized);

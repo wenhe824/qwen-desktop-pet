@@ -278,7 +278,7 @@
                     </Border.Effect>
                 </Border>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="11,0,8,0">
-                    <TextBlock Text="千问娘 · 设置" FontSize="16.5" FontWeight="Bold" Foreground="#3B4894"/>
+                    <TextBlock Text="千问大小姐 · 设置" FontSize="16.5" FontWeight="Bold" Foreground="#3B4894"/>
                     <TextBlock Text="改动即时生效，并自动保存" FontSize="10.5" Foreground="#828DBF" Margin="0,3,0,0"/>
                 </StackPanel>
                 <Button x:Name="CloseSettings" Grid.Column="2" Content="×" Style="{StaticResource Round}" VerticalAlignment="Top" ToolTip="关闭"/>
@@ -297,7 +297,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="暂停跟随" Style="{StaticResource Row}"/>
-                                <ToggleButton x:Name="SwitchPaused" Grid.Column="1" Style="{StaticResource Switch}" Margin="0,0,11,0" ToolTip="暂时隐藏千问娘并停止跟随"/>
+                                <ToggleButton x:Name="SwitchPaused" Grid.Column="1" Style="{StaticResource Switch}" Margin="0,0,11,0" ToolTip="暂时隐藏千问大小姐并停止跟随"/>
                             </Grid>
                             <Border Style="{StaticResource Divider}"/>
                             <Grid>
@@ -324,7 +324,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="鼠标穿透" Style="{StaticResource Row}"/>
-                                <ToggleButton x:Name="SwitchClickThrough" Grid.Column="1" Style="{StaticResource Switch}" Margin="0,0,11,0" ToolTip="开启后千问娘不拦截鼠标；仍可从系统托盘打开设置"/>
+                                <ToggleButton x:Name="SwitchClickThrough" Grid.Column="1" Style="{StaticResource Switch}" Margin="0,0,11,0" ToolTip="开启后千问大小姐不拦截鼠标；仍可从系统托盘打开设置"/>
                             </Grid>
                         </StackPanel>
                     </Border>
@@ -433,7 +433,7 @@
             <Border Grid.Row="3" Height="1" Background="#E4E9FA" Margin="0,8,0,11"/>
 
             <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button x:Name="RecallButton" Content="唤回千问娘" Style="{StaticResource Primary}" Margin="0,0,7,0"/>
+                <Button x:Name="RecallButton" Content="唤回千问大小姐" Style="{StaticResource Primary}" Margin="0,0,7,0"/>
                 <Button x:Name="OfficialButton" Content="Qoder ↗" Style="{StaticResource Ghost}" Margin="0,0,7,0"/>
                 <Button x:Name="QuitButton" Content="退出" Style="{StaticResource Danger}"/>
             </StackPanel>

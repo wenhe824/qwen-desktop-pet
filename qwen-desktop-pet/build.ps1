@@ -1,4 +1,4 @@
-﻿param([switch]$Console, [string]$OutputPath = (Join-Path $PSScriptRoot '千问娘.exe'))
+﻿param([switch]$Console, [string]$OutputPath = (Join-Path $PSScriptRoot '千问大小姐.exe'))
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -25,6 +25,7 @@ $argsForCompiler = @(
 )
 $argsForCompiler += $references | ForEach-Object { "/r:$_" }
 $argsForCompiler += 'PetAssets.cs', 'HostWindow.cs', 'QuotaReader.cs', 'SettingsWindow.cs', 'PetWindow.cs' | ForEach-Object { Join-Path $root $_ }
+$argsForCompiler += Join-Path (Split-Path -Parent $root) 'shared\QuotaFields.cs'
 & (Join-Path $framework 'csc.exe') @argsForCompiler
 if ($LASTEXITCODE -ne 0) { throw "The compiler returned $LASTEXITCODE." }
 Get-Item -LiteralPath $destination | Select-Object FullName, Length

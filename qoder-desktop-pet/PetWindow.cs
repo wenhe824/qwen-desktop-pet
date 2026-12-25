@@ -21,6 +21,11 @@ using MediaColor = System.Windows.Media.Color;
 using MediaBrush = System.Windows.Media.Brush;
 using MediaBrushes = System.Windows.Media.Brushes;
 
+[assembly: AssemblyTitle("千问大小姐 · Qoder版")]
+[assembly: AssemblyProduct("千问大小姐")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+
 internal sealed class PetWindow : Window
 {
     private readonly Grid view;
@@ -93,7 +98,7 @@ internal sealed class PetWindow : Window
     internal PetWindow(bool openSettings = false)
     {
         settings = PetSettings.Load();
-        Title = "千问娘 ·Qoder 随窗挂件";
+        Title = "千问大小姐 · Qoder 随窗挂件";
         Width = HostWindow.LogicalWindowWidth;
         Height = HostWindow.WindowHeightFor(settings.CharacterSize);
         WindowStyle = WindowStyle.None;
@@ -168,7 +173,7 @@ internal sealed class PetWindow : Window
         {
             tray = new Forms.NotifyIcon
             {
-                Text = "千问娘 · 等待 Qoder",
+                Text = "千问大小姐 · 等待 Qoder",
                 Icon = PetMedia.CreateTrayIcon(trayPng),
                 ContextMenuStrip = trayMenu,
                 Visible = true
@@ -247,7 +252,7 @@ internal sealed class PetWindow : Window
 
         if (settings.HostWindowOnly && host == IntPtr.Zero && !Program.Diagnosing)
         {
-            tray.ShowBalloonTip(3500, "千问娘已在系统托盘待命",
+            tray.ShowBalloonTip(3500, "千问大小姐已在系统托盘待命",
                 "检测到 Qoder 尚未打开；打开 Qoder 后会自动贴窗显示，也可双击托盘切到桌面模式。",
                 Forms.ToolTipIcon.Info);
         }
@@ -585,11 +590,11 @@ internal sealed class PetWindow : Window
     private Forms.ContextMenuStrip BuildTrayMenu()
     {
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("显示 / 唤回千问娘", null, delegate { RecallWidget(); });
+        menu.Items.Add("显示 / 唤回千问大小姐", null, delegate { RecallWidget(); });
         menu.Items.Add("设置…", null, delegate { OpenSettings(); });
         menu.Items.Add("打开 Qoder 用量页", null, delegate { OpenUsagePage(); });
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("退出千问娘", null, delegate { Application.Current.Shutdown(); });
+        menu.Items.Add("退出千问大小姐", null, delegate { Application.Current.Shutdown(); });
         return menu;
     }
 
@@ -688,7 +693,7 @@ internal sealed class PetWindow : Window
         }
         catch (IOException error)
         {
-            Forms.MessageBox.Show(error.Message, "千问娘");
+            Forms.MessageBox.Show(error.Message, "千问大小姐");
         }
         SyncMenuChecks();
     }
@@ -766,7 +771,7 @@ internal sealed class PetWindow : Window
         if (paused)
         {
             if (IsVisible) Hide();
-            tray.Text = "千问娘 · 已暂停";
+            tray.Text = "千问大小姐 · 已暂停";
             UpdateTimerCadence(false, now);
             return;
         }
@@ -801,7 +806,7 @@ internal sealed class PetWindow : Window
             if (host == IntPtr.Zero || !HostWindow.IsQoder(host))
             {
                 if (IsVisible) Hide();
-                tray.Text = "千问娘 · 等待 Qoder";
+                tray.Text = "千问大小姐 · 等待 Qoder";
                 UpdateTimerCadence(false, now);
                 return;
             }
@@ -809,7 +814,7 @@ internal sealed class PetWindow : Window
             if (!HostWindow.IsHostForeground(host))
             {
                 if (IsVisible) Hide();
-                tray.Text = "千问娘 · 等待切回 Qoder";
+                tray.Text = "千问大小姐 · 等待切回 Qoder";
                 UpdateTimerCadence(false, now);
                 return;
             }
@@ -832,12 +837,12 @@ internal sealed class PetWindow : Window
             if (placement.HostTooSmall)
             {
                 if (IsVisible) Hide();
-                tray.Text = "千问娘 · 窗口过小已隐藏";
+                tray.Text = "千问大小姐 · 窗口过小已隐藏";
                 UpdateTimerCadence(false, now);
                 return;
             }
 
-            tray.Text = "千问娘 · 跟随 Qoder";
+            tray.Text = "千问大小姐 · 跟随 Qoder";
             if (Topmost != settings.AlwaysOnTop) Topmost = settings.AlwaysOnTop;
             if (!IsVisible) Show();
             ApplyPlacement(placement);
@@ -852,7 +857,7 @@ internal sealed class PetWindow : Window
             double scale = HostWindow.Scale(petHandle);
             activeScale = scale;
             var placement = HostWindow.ComputeDesktopPlacement(petHandle, scale, settings);
-            tray.Text = host != IntPtr.Zero ? "千问娘 · 桌面模式 (Qoder 已就绪)" : "千问娘 · 桌面模式";
+            tray.Text = host != IntPtr.Zero ? "千问大小姐 · 桌面模式 (Qoder 已就绪)" : "千问大小姐 · 桌面模式";
             if (Topmost != settings.AlwaysOnTop) Topmost = settings.AlwaysOnTop;
             if (!IsVisible) Show();
             ApplyPlacement(placement);
@@ -1288,7 +1293,7 @@ internal sealed class PetWindow : Window
             value.Text = "—";
             value.Foreground = SolidBrush("#7E87B5");
             details.Text = "打开 Qoder 后会自动读取额度；读不到时点 Qoder 的用量页或手动记一笔。";
-            note.Text = status ?? "尚未读取 额度";
+            note.Text = status ?? "尚未读取额度";
             quotaFill.Width = 0;
             quotaFill.Opacity = 0.25;
             quotaFill.Background = SolidBrush("#9BA5DE");
@@ -1387,7 +1392,7 @@ internal static class QoderWatcher
 
     private static string InstalledPetExePath
     {
-        get { return Path.Combine(WidgetDataDir, "千问娘.exe"); }
+        get { return Path.Combine(WidgetDataDir, "千问大小姐.exe"); }
     }
 
     private sealed class LaunchRetry
@@ -1476,7 +1481,7 @@ internal static class QoderWatcher
         if (settings.Save()) return;
         settings.LinkWithQoder = previousBinding;
         settings.TargetExePath = previousTarget;
-        throw new IOException("暂时无法保存千问娘设置，请稍后重试。");
+        throw new IOException("暂时无法保存千问大小姐设置，请稍后重试。");
     }
 
     internal static void EnsureWatcherRunning(PetSettings settings)
@@ -1570,20 +1575,20 @@ internal static class QoderWatcher
                     retry.RecordAttempt(true, clock.ElapsedMilliseconds);
             };
             var watcherMenu = new Forms.ContextMenuStrip();
-            watcherMenu.Items.Add("立即打开千问娘", null, delegate { openPet(); });
+            watcherMenu.Items.Add("立即打开千问大小姐", null, delegate { openPet(); });
             watcherMenu.Items.Add("取消绑定 Qoder 启动", null, delegate
             {
                 PetSettings current;
                 try
                 {
                     if (!PetSettings.TryLoad(out current))
-                        throw new IOException("暂时无法读取千问娘设置，请稍后重试。");
+                        throw new IOException("暂时无法读取千问大小姐设置，请稍后重试。");
                     DisableBinding(current);
                     Forms.Application.ExitThread();
                 }
                 catch (IOException error)
                 {
-                    Forms.MessageBox.Show(error.Message, "千问娘");
+                    Forms.MessageBox.Show(error.Message, "千问大小姐");
                 }
             });
             watcherMenu.Items.Add(new Forms.ToolStripSeparator());
@@ -1595,7 +1600,7 @@ internal static class QoderWatcher
 
             var watcherTray = new Forms.NotifyIcon
             {
-                Text = "千问娘 · 守护中（等待 Qoder 启动）",
+                Text = "千问大小姐 · 守护中（等待 Qoder 启动）",
                 Icon = trayIcon,
                 ContextMenuStrip = watcherMenu,
                 Visible = !IsPetInstanceRunning()
@@ -1658,6 +1663,12 @@ internal static class QoderWatcher
         var q3 = QuotaReader.ParseManualInput("75%", DateTimeOffset.Now);
         if (q3 == null || Math.Abs(q3.RemainingPercent - 75.0) > 0.01) return 6;
         const string sampleLogJson = "{\"status\":200,\"displayMode\":\"qoder\",\"hasQoderUsage\":true,\"qoderUsage\":{\"userType\":\"pro\",\"usageType\":\"credits\",\"totalUsagePercentage\":40,\"isQuotaExceeded\":false,\"userQuota\":{\"total\":300,\"used\":120,\"remaining\":180,\"percentage\":40,\"unit\":\"credits\"}}}";
+        var inferred = QuotaReader.ParseUsageSummary(sampleLogJson.Replace("\"remaining\":180,", ""), DateTimeOffset.Now);
+        if (inferred == null || Math.Abs(inferred.RemainingPercent - 60) > 0.01) return 10;
+        foreach (string bad in new[] { "null", "true", "\"bad\"", "-2", "301", "\"NaN\"", "50" })
+            if (QuotaReader.ParseUsageSummary(sampleLogJson.Replace("\"remaining\":180", "\"remaining\":" + bad), DateTimeOffset.Now) != null) return 11;
+        if (QuotaReader.ParseUsageSummary(sampleLogJson.Replace("\"used\":120,\"remaining\":180,", ""), DateTimeOffset.Now) != null ||
+            QuotaReader.ParseVisibleText("第 1 / 10 页", DateTimeOffset.Now) != null) return 12;
         var q4 = QuotaReader.ParseUsageSummary(sampleLogJson, DateTimeOffset.Now);
         if (q4 == null || Math.Abs(q4.RemainingPercent - 60.0) > 0.01 || !q4.Summary.Contains("Credits 剩余 180 / 300") || !q4.Summary.Contains("已用 40%")) return 9;
         string emptyLogJson = "{\"status\":200,\"qoderUsage\":{\"userType\":\"invalid\",\"isQuotaExceeded\":true,\"userQuota\":{\"total\":0,\"used\":0,\"remaining\":0}}}";
@@ -1672,7 +1683,7 @@ internal static class QoderWatcher
         var original = new PetSettings
         {
             LinkWithQoder = true,
-            TargetExePath = @"C:\Test\千问娘.exe",
+            TargetExePath = @"C:\Test\千问大小姐.exe",
             ManualRemainingPercent = 66.5,
             BubblePage = "talk"
         };
@@ -1720,7 +1731,6 @@ internal static class Program
         if (Array.IndexOf(args, "--quota-test") >= 0)
         {
             var host = HostWindow.FindQoder();
-            Console.WriteLine("Host " + host + " LowIL=" + HostWindow.IsLowIntegrityProcess() + " fg=" + HostWindow.GetForegroundWindow());
             var cached = QuotaReader.ReadLog();
             Console.WriteLine(cached == null ? "No usage log" : cached.Summary + " | at " + cached.ReadAt.ToString("yyyy-MM-dd HH:mm:ss"));
             try
@@ -1728,7 +1738,7 @@ internal static class Program
                 var result = QuotaReader.ReadWindow(host, IntPtr.Zero);
                 Console.WriteLine(result == null ? "No window text" : "Window: " + result.Summary);
             }
-            catch (Exception ex) { Console.WriteLine("Window read: " + ex.Message); }
+            catch (Exception ex) { Console.WriteLine("Window read: " + ex.GetType().Name); }
             return;
         }
         if (Array.IndexOf(args, "--self-test") >= 0)
@@ -1770,10 +1780,10 @@ internal static class Program
         {
             string installed = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "QoderGirlWidget", "千问娘.exe");
+                "QoderGirlWidget", "千问大小姐.exe");
             MessageBox.Show(
-                "当前进程以低权限（Low-IL）运行，Windows 会拦截系统托盘、置顶和跟随 Qoder。\n\n请改用同目录下的「启动千问娘.cmd」，或直接运行：\n" + installed,
-                "千问娘 · 启动提示",
+                "当前进程以低权限（Low-IL）运行，Windows 会拦截系统托盘、置顶和跟随 Qoder。\n\n请改用同目录下的「启动千问大小姐.cmd」，或直接运行：\n" + installed,
+                "千问大小姐 · 启动提示",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
             return;
@@ -1793,7 +1803,7 @@ internal static class Program
             catch (Exception error)
             {
                 Trace(error.ToString());
-                MessageBox.Show(error.Message, "千问娘启动失败", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(error.Message, "千问大小姐启动失败", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

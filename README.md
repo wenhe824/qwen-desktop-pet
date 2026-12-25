@@ -1,130 +1,118 @@
-# 千问娘 · 桌面挂件
+<div align="center">
 
-贴在 **千问** / **Qoder** Windows 客户端窗口旁的桌面宠物挂件。  
-原生 C# + WPF，单个 exe，使用系统自带的 .NET Framework 编译运行，无第三方依赖。
+# 千问大小姐
 
-**千问版**与 **Qoder 版**是两个独立程序，可同时安装、同时运行。
+**鼠标移过去看额度，再点一下，听大小姐聊两句。**
 
-> **非官方粉丝二创作品**：与千问 / 阿里云 / Qoder 官方无关。  
-> 角色立绘版权归原作者所有，**不在 MIT 开源协议范围内**，详见文末「版权与声明」。
+[![版本](https://img.shields.io/github/v/release/hrh20060824-stack/qwen-desktop-pet?color=6266ca&label=Release)](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/latest)
+[![构建](https://github.com/hrh20060824-stack/qwen-desktop-pet/actions/workflows/build.yml/badge.svg)](https://github.com/hrh20060824-stack/qwen-desktop-pet/actions/workflows/build.yml)
+[![下载](https://img.shields.io/github/downloads/hrh20060824-stack/qwen-desktop-pet/total?label=Downloads&color=7674cb)](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases)
+![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-417cc5)
+[![Code MIT](https://img.shields.io/badge/Code-MIT-446e82)](LICENSE)
+
+[**下载千问版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.0/QwenLady-Qianwen-v1.0.0.exe)　·　[**下载 Qoder 版**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.0/QwenLady-Qoder-v1.0.0.exe)　·　[**双版本合集**](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.0/QwenLady-All-v1.0.0.zip)
+
+![千问大小姐的千问额度页、Qoder 额度页和千言问语台词页](docs/preview.png)
+
+<sub>用项目的 WPF 界面与示例数据渲染。左起为千问、Qoder 和「千言问语」。</sub>
+
+</div>
+
+千问大小姐是一款 Windows 桌面挂件。她跟着千问或 Qoder 客户端移动，把常看的用量放在窗口一角。你可以拖动她、换个位置、点开气泡，也可以开启鼠标穿透，专心写代码。
+
+两个版本各自独立，可以同时运行。每版只需一个 EXE，无需单独配置 API Key。项目为非官方同人作品。
+
+## 选哪个版本？
+
+| 客户端 | 气泡里能看到什么 | 数据从哪里来 |
+| --- | --- | --- |
+| **千问** | 积分余额、5 小时和 7 天限额、可用的周重置时间 | 优先读本机有效缓存，必要时识别「我的积分」面板 |
+| **Qoder** | 剩余 Credits、总量、已用比例 | 本机用量日志，手动同步时可回退到窗口文字 |
+
+千问版的进度条取两项限额中**剩余较少的一项**。例如 5 小时已用 12%、7 天已用 32%，条上显示剩余 68%。积分余额单独列出。
+
+## 第一次使用
+
+1. 打开并登录对应客户端。从 [正式版本页](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/latest) 下载匹配的 EXE，或解压合集。请核对来源和校验值，发布文件未做代码签名。
+2. 双击运行，切回客户端。把鼠标放到大小姐身上看额度，继续点击切换台词。默认移开约 6.5 秒后收起气泡。
+3. 点击挂件旁的 **☰** 或右键托盘图标打开设置。可选四档大小、左下或右下停靠、独立桌面显示、动效和音效。
+4. 想让她随客户端出现，打开 **绑定千问启动** 或 **绑定 Qoder 启动**。此选项会将程序复制到当前用户的本地目录，并在登录时启动守护程序。
+
+<details>
+<summary><b>查看气泡互动演示</b></summary>
+
+<p align="center"><img src="docs/interaction.gif" width="324" alt="角色待机、显示额度、切换台词与表情的分步演示"></p>
+
+悬停或首次点击显示额度，再点切换到「千言问语」。演示使用示例数据，台词来自本地，不消耗模型额度。
+
+</details>
+
+<details>
+<summary><b>查看两个版本的设置面板</b></summary>
 
 <p align="center">
-  <img src="qwen-desktop-pet-assets/qwen-idle.png" width="150" alt="待机">
-  <img src="qwen-desktop-pet-assets/qwen-proud.png" width="150" alt="得意">
-  <img src="qwen-desktop-pet-assets/qwen-sad.png" width="150" alt="委屈">
+<img src="docs/qwen-settings.png" width="45%" alt="千问版设置界面预览">
+<img src="docs/qoder-settings.png" width="45%" alt="Qoder 版设置界面预览">
 </p>
 
-## 功能
+</details>
 
-- **随窗挂靠**：自动贴靠在宿主客户端窗口内右下角，支持左下 / 右下 / 自动停靠；「仅在宿主窗口内显示」「始终置顶」「鼠标穿透」「暂停跟随」均可开关。
-- **三套表情**：待机 / 得意 / 委屈；「得意 / 委屈表情彩蛋」可开关，设置面板自带表情预览。
-- **气泡互动循环**：
-  - 气泡收起时，**鼠标移到千问娘身上**或**第一次点击** → 显示额度页；
-  - 气泡打开后**继续点击** → 切到「✦ 千言问语 ✧」台词页并换一句；
-  - 鼠标移开后约 6.5 秒气泡自动消失并重置，下次悬停 / 点击又从额度页开始。
-- **额度读取（仅本机读取，不上传数据）**：
-  - 千问版：优先解析千问客户端本地缓存（`points-account`），过期或缺失时回落到 Windows OCR 识别窗口里的积分面板；
-  - Qoder 版：解析 Qoder 日志中最新一条「用量响应摘要」，读不到时在手动「同步窗口」时回落到读取窗口文本。
-- **设置面板**：显示与跟随 / 气泡与互动 / 外观与启动；改动即时生效并自动保存。角色大小 4 档（小巧 104 / 标准 128 / 大只 152 / 超大 220），立绘按 alpha 裁掉留白后右下贴边。
-- **开机自启看门狗**：在设置里打开「绑定千问启动 / 绑定 Qoder 启动」后，程序会复制到 `%LOCALAPPDATA%` 并注册到 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`，宿主客户端启动时自动拉起挂件，退出时挂件随之退出。
+## 额度没有更新？
 
-## 仓库结构
+- **千问**　打开千问 Go! 右上角「我的积分」，保持面板可见，再点「同步窗口」。文字识别需要 Windows 中文 OCR 支持。
+- **Qoder**　先在客户端打开用量页面，再点「同步窗口」。超过 24 小时的用量记录不会作为新读数。客户端格式发生变化时，识别可能失败。
+- **手动记录**　点「记一笔」，输入剩余百分比 `68` 或剩余量与总量 `1200/2000`。已保存的历史读数带有时间，请以客户端实际显示为准。
+- **找不到挂件**　切回对应客户端，检查是否暂停跟随。若开启了鼠标穿透，从托盘进入设置，点击「唤回千问大小姐」。
 
-```text
-qwen-desktop-pet/          千问版（宿主：千问客户端）
-  build.ps1                一键编译（系统自带 csc.exe）
-  千问娘.exe                已编译好的可执行文件
-  启动千问娘.cmd            启动已绑定安装的千问版
-  HostWindow.cs            宿主窗口识别与停靠定位
-  QuotaReader.cs           额度读取（本地缓存 / OCR / 手动记录）
-  PetWindow.cs             挂件窗口、气泡交互、看门狗与自检
-  PetAssets.cs             设置模型与「千言问语」台词
-  PetView.xaml            挂件界面样式
-  SettingsWindow.cs        设置窗口逻辑
-  SettingsView.xaml        设置界面样式
-  QwenGirl.manifest        Win32 清单（DPI 感知等）
+## 本地数据与卸载
 
-qoder-desktop-pet/         Qoder 版（宿主：Qoder CN 等）
-  ...（结构同上，清单为 QoderGirl.manifest）
+额度解析在本机完成。千问版读取 `%LOCALAPPDATA%\Qianwen\User Data\Default\Local Storage\leveldb` 中的 `points-account`，OCR 只处理积分面板上方区域。Qoder 版读取 `%APPDATA%\com.qodercn.app.stable\logs\<会话>\main.log` 的用量摘要。挂件不上传缓存、日志或截图。设置和最近的用量摘要会写入本机 `settings.json`。
 
-qwen-desktop-pet-assets/   两版共用立绘素材
-  qwen-idle.png
-  qwen-proud.png
-  qwen-sad.png
-```
+| 版本 | 安装目录 | 当前用户 Run 启动项 |
+| --- | --- | --- |
+| 千问 | `%LOCALAPPDATA%\QwenGirlWidget` | `QwenGirlWatchdog` |
+| Qoder | `%LOCALAPPDATA%\QoderGirlWidget` | `QoderGirlWatchdog` |
 
-## 快速开始
+**升级**　先关闭旧版的启动绑定并退出挂件，再运行新版并按需重新绑定。原有设置目录不变。
 
-### 直接使用（已编译）
+**卸载**　关闭启动绑定，退出挂件及托盘守护程序。删除下载的 EXE 和对应安装目录即可。需要保留配置时请先备份 `settings.json`。
 
-1. 先打开并登录 **千问** 或 **Qoder** 客户端。
-2. 直接双击对应目录下的 `千问娘.exe`（`qwen-desktop-pet\千问娘.exe` 或 `qoder-desktop-pet\千问娘.exe`）。
-3. 千问娘会贴在宿主窗口右下角。鼠标移到她身上或点击她，即可查看额度 / 台词。
-4. 悬停后点右上角 **☰**，或右键系统托盘里的千问娘图标 →「设置…」，可调整外观与互动。
-5. 想随宿主开机自启，打开设置中的 **「绑定千问启动」**（或 **「绑定 Qoder 启动」**）。程序会安装到 `%LOCALAPPDATA%\QwenGirlWidget\`（或 `QoderGirlWidget\`），之后也可以用 `启动千问娘.cmd` 启动。
+## 从源码构建
 
-> 首次运行未签名的 exe 时，Windows SmartScreen 可能提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」即可。
-
-### 从源码编译
-
-要求：Windows 10 / 11 x64，系统自带的 .NET Framework 4.x（`%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`），无需 Visual Studio 或其他依赖。
-
-在仓库根目录执行（Windows PowerShell 5.1）：
+Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Framework 4.8 编译器。保留两个项目与 `shared/`、`qwen-desktop-pet-assets/` 的相对位置。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\qwen-desktop-pet\build.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\qoder-desktop-pet\build.ps1
+# 编译两个版本，执行自检，生成 EXE、合集与 SHA-256 清单
+.\tools\package.ps1
+
+# 或单独编译一个版本，产物在对应目录
+.\qwen-desktop-pet\build.ps1
+.\qoder-desktop-pet\build.ps1
 ```
 
-- 产物会覆盖各自目录下的 `千问娘.exe`。
-- 脚本通过相对路径 `..\qwen-desktop-pet-assets` 读取立绘，请保持仓库的目录结构。
-- `build.ps1 -Console` 可编译为控制台子系统便于查看输出；`-OutputPath <路径>` 可指定输出文件。
+合集位于 `dist\v1.0.0\`。用 `Get-FileHash .\QwenLady-All-v1.0.0.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/hrh20060824-stack/qwen-desktop-pet/releases/download/v1.0.0/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
 
-### 自检与调试参数
+<details>
+<summary><b>调试参数与反馈</b></summary>
 
-两版共用以下命令行参数（由程序自身解析）：
+建议用 `build.ps1 -Console` 构建控制台版本，方便查看输出。
 
 | 参数 | 作用 |
 | --- | --- |
-| `--self-test` | 运行内置自检，退出码 0 表示通过 |
-| `--watch` | 以看门狗模式运行（宿主启动时拉起挂件） |
-| `--bind` / `--bind-only` | 写入绑定与开机自启并（或仅）启动看门狗 |
-| `--unbind` | 取消绑定并移除开机自启项 |
-| `--settings` | 启动时直接打开设置窗口 |
-| `--quota-test` | 输出当前额度读取结果（千问版另支持 `--quota-cache-test`） |
-| `--diagnostic` | 在同目录写入 `startup-check.tmp.log` 启动诊断日志 |
+| `--self-test` | 测试数据解析、启动重试和设置读写，退出码 0 表示通过 |
+| `--quota-cache-test` | 千问版检查缓存，仅输出额度摘要或无有效缓存提示 |
+| `--quota-test` | 千问版测试积分面板，Qoder 版测试用量日志与窗口文字 |
+| `--settings` | 启动时打开设置 |
+| `--bind` / `--bind-only` | 配置绑定，后者不立即启动守护 |
+| `--watch` / `--unbind` | 启动守护或取消绑定 |
+| `--diagnostic` | 写入启动诊断日志 |
 
-## 两版差异
+[反馈问题](https://github.com/hrh20060824-stack/qwen-desktop-pet/issues/new) 时请说明系统版本、客户端版本、所用挂件版本和复现步骤。请勿上传完整日志、账号缓存或未经遮挡的个人信息。
 
-| 项目 | 千问版 `qwen-desktop-pet` | Qoder 版 `qoder-desktop-pet` |
-| --- | --- | --- |
-| 宿主客户端 | 千问客户端（`%LOCALAPPDATA%\Programs\QianwenApp\qianwen.exe`，窗口标题含「千问」） | Qoder CN / Qoder / Qoder IDE / QoderWork（进程名或窗口标题含 Qoder） |
-| 额度来源 | 本地缓存 `%LOCALAPPDATA%\Qianwen\User Data\Default\Local Storage\leveldb` 中的 `points-account`；过期 / 缺失时用 Windows OCR 识别窗口内积分面板 | `%APPDATA%\com.qodercn.app.stable\logs\<会话>\main.log` 最新一条「用量响应摘要」中的 `userQuota`；读不到时在「同步窗口」用 UI Automation 读取窗口文本 |
-| 气泡标题 | ✦ 千问 额度 ✧ / ✦ 千言问语 ✧ | ✦ Qoder 额度 ✧ / ✦ 千言问语 ✧ |
-| 「官方 ↗」按钮 | 启动本机千问客户端 | 用默认浏览器打开 `https://www.qoder.cn` |
-| 安装目录 | `%LOCALAPPDATA%\QwenGirlWidget\`（`千问娘.exe`、`QwenWatcher.exe`、`settings.json`） | `%LOCALAPPDATA%\QoderGirlWidget\`（`千问娘.exe`、`QoderWatcher.exe`、`settings.json`） |
-| 开机自启项（HKCU Run） | `QwenGirlWatchdog` | `QoderGirlWatchdog` |
-| 单实例互斥量 | `Local\QwenGirlWindowCompanion` / `Local\QwenGirlWatchdog` | `Local\QoderGirlWindowCompanion` / `Local\QoderGirlWatchdog` |
+</details>
 
-两版使用独立的安装目录、互斥量与自启项，可以同时安装、同时运行；每版只在自己对应的宿主客户端位于前台时显示。
+## 署名与许可
 
-## 互动说明
-
-- **额度页**：显示剩余比例与当前额度摘要；「同步窗口」立即重新读取额度；「记一笔」展开手动输入框，可填剩余百分比（如 `68`）或「剩余 / 总量」（如 `1200/2000`），点「记下」生效。
-- **台词页**：点「换一句」或继续点击千问娘切换「千言问语」台词；下方 `‹ 1 / 2 ›` 可在两页间切换。台词为「千问大小姐」人设的二创同人（千问版 44 条 / Qoder 版 46 条）。
-- **表情彩蛋**：开启后在不同互动下会切到得意 / 委屈表情；设置面板里可预览三套表情。
-- **自动收起**：默认开启；关闭后气泡不会因为鼠标移开而消失，可点气泡右上角 `×` 关闭。
-
-## 常见问题
-
-- **千问娘没有出现或没有跟着窗口？** 确认宿主客户端已经打开；右键托盘图标 →「显示 / 唤回千问娘」。如果从某些低权限环境（如受限计划任务）启动，Windows 会拦截置顶与跟随，此时请直接双击 exe 或 `启动千问娘.cmd`。
-- **千问版读不到额度？** 需要千问客户端已登录并产生本地缓存；也可以在额度页点「千问 ↗」打开客户端，点右上角「我的积分」保持面板可见再回来点「同步窗口」；或直接「记一笔」手动记录。
-- **Qoder 版读不到额度？** 确认 Qoder 已产生用量日志；点「同步窗口」再试；「Qoder ↗」可打开 Qoder 官网（qoder.cn）手动核对。
-- **两个版本会冲突吗？** 不会。它们使用不同的安装目录、互斥量和开机自启项，可同时运行。
-
-## 版权与声明
-
-- **代码**：以 [MIT License](LICENSE) 开源，可自由使用、修改、分发，请保留版权与许可声明。
-- **角色立绘**：`qwen-desktop-pet-assets/` 下的三张 PNG 来自原素材，版权归原作者所有，**不在 MIT 授权范围内**，此处仅作学习与二创交流展示使用；如权利人认为不合适，请联系删除。
-- **名称与商标**：「千问」「Qwen」「Qoder」等名称、标识与客户端归其权利人所有；本项目为非官方粉丝作品，与官方没有任何关联或背书关系。
-- **同人设定与台词**：角色「千问大小姐」及相关台词为网络二创梗的同人创作，仅供娱乐。
+- **代码**采用 [MIT 许可](LICENSE)。角色形象、立绘及包含立绘的预览图不在 MIT 授权范围内。
+- 角色设计参考 [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597) 的作品及 [lmy414/ai-chan-sheets 设定图集](https://github.com/lmy414/ai-chan-sheets)。本项目通过 AI 辅助生成待机立绘并编辑表情，统一裁切和对齐。设定图集对补全部分标注 CC BY-NC-SA 4.0，原始角色权利归相应权利人。本项目作非商业同人交流使用。
+- 千问、Qwen、Qoder 等名称及标识归各自权利人所有。项目与官方无隶属关系。

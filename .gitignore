@@ -16,3 +16,7 @@ settings.json
 
 # 本地备份压缩包
 *.zip
+
+# 发布产物由 tools/package.ps1 生成
+*.exe
+/dist/
