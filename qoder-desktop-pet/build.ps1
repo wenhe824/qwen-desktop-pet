@@ -5,7 +5,7 @@ $root = $PSScriptRoot
 $assets = Join-Path (Split-Path -Parent $root) 'qwen-desktop-pet-assets'
 $framework = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 $references = @(
-    'System.Runtime.WindowsRuntime.dll', 'System.Drawing.dll', 'System.Windows.Forms.dll', 'System.Xaml.dll', 'System.Web.Extensions.dll',
+    'Microsoft.CSharp.dll', 'System.Runtime.WindowsRuntime.dll', 'System.Drawing.dll', 'System.Windows.Forms.dll', 'System.Xaml.dll', 'System.Web.Extensions.dll',
     'WPF\WindowsBase.dll', 'WPF\PresentationCore.dll', 'WPF\PresentationFramework.dll',
     'WPF\UIAutomationClient.dll', 'WPF\UIAutomationTypes.dll'
 ) | ForEach-Object { Join-Path $framework $_ }
@@ -29,6 +29,7 @@ $argsForCompiler += Join-Path (Split-Path -Parent $root) 'shared\QuotaFields.cs'
 $repo = Split-Path -Parent $root
 $argsForCompiler += Join-Path $repo 'shared\AboutWindow.cs'
 $argsForCompiler += Join-Path $repo 'shared\LaunchRetry.cs'
+$argsForCompiler += Join-Path $repo 'shared\DesktopLink.cs'
 foreach ($path in 'shared\AboutView.xaml', 'LICENSE', 'ASSETS.md', 'THIRD_PARTY_NOTICES.md', 'LICENSES\CC-BY-NC-SA-4.0.txt') {
     $argsForCompiler += "/resource:$(Join-Path $repo $path),$(Split-Path $path -Leaf)"
 }

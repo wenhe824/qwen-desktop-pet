@@ -23,8 +23,8 @@ using MediaBrushes = System.Windows.Media.Brushes;
 
 [assembly: AssemblyTitle("千问大小姐 · Qoder版")]
 [assembly: AssemblyProduct("千问大小姐")]
-[assembly: AssemblyVersion("1.0.5.0")]
-[assembly: AssemblyFileVersion("1.0.5.0")]
+[assembly: AssemblyVersion("1.0.6.0")]
+[assembly: AssemblyFileVersion("1.0.6.0")]
 
 internal sealed class PetWindow : Window
 {
@@ -1417,7 +1417,23 @@ internal static class QoderWatcher
         }
     }
 
-    internal static void EnableBinding(PetSettings settings, bool startWatcher)
+    private static readonly string[] DesktopNames = { "Qoder CN", "Qoder", "Qoder IDE", "QoderWork" };
+
+    private static bool MatchesClient(string path)
+    {
+        string file = Path.GetFileNameWithoutExtension(path);
+        return string.Equals(Path.GetExtension(path), ".exe", StringComparison.OrdinalIgnoreCase) &&
+            (Array.Exists(DesktopNames, n => string.Equals(n, file, StringComparison.OrdinalIgnoreCase)) ||
+             string.Equals(file, "Qoder CN Launcher", StringComparison.OrdinalIgnoreCase) ||
+             string.Equals(file, "Qoder Launcher", StringComparison.OrdinalIgnoreCase));
+    }
+
+    internal static void OpenClient(string name)
+    {
+        DesktopLink.Launch(InstalledPetExePath, DesktopNames, MatchesClient, name);
+    }
+
+    internal static void EnableBinding(PetSettings settings, bool startWatcher, bool configureDesktop = true)
     {
         string current = CurrentExePath();
         string petTarget = SyncCopy(current, InstalledPetExePath) ? InstalledPetExePath : current;
@@ -1433,10 +1449,13 @@ internal static class QoderWatcher
 
         if (startWatcher)
             StartWatcherProcess(launchExe);
+        if (configureDesktop && File.Exists(InstalledPetExePath))
+            DesktopLink.Configure(InstalledPetExePath, DesktopNames, MatchesClient, true);
     }
 
     internal static void DisableBinding(PetSettings settings)
     {
+        DesktopLink.Configure(InstalledPetExePath, DesktopNames, MatchesClient, false);
         SaveBinding(settings, false, settings.TargetExePath);
         using (RegistryKey key = Registry.CurrentUser.OpenSubKey(RunKeyPath, true))
         {
@@ -1460,7 +1479,7 @@ internal static class QoderWatcher
     {
         try
         {
-            EnableBinding(settings, true);
+            EnableBinding(settings, true, false);
         }
         catch
         {
@@ -1488,7 +1507,7 @@ internal static class QoderWatcher
         });
     }
 
-    private static bool IsPetInstanceRunning()
+    internal static bool IsPetInstanceRunning()
     {
         bool created;
         using (var probe = new Mutex(false, PetMutexName, out created))
@@ -1648,6 +1667,7 @@ internal static class QoderWatcher
     {
         if (!AboutWindow.CheckResources()) return 13;
         if (!LaunchRetry.SelfTest()) return 1;
+        if (!DesktopLink.SelfTest()) return 14;
 
         var q1 = QuotaReader.ParseUsageLogLine("[2026-12-25T10:57:56.408Z] [INFO] [main] [Auth] [AccountUsage] 用量响应摘要 " + "{\"status\":200,\"qoderUsage\":{\"isQuotaExceeded\":false,\"userQuota\":{\"total\":500,\"used\":125,\"remaining\":375}}}");
         if (q1 == null || Math.Abs(q1.RemainingPercent - 75.0) > 0.01 || !q1.Summary.Contains("375 / 500")) return 4;
@@ -1766,6 +1786,28 @@ internal static class Program
             }
             catch (Exception ex) { LogCliError("unbind", ex); Environment.ExitCode = 1; }
             return;
+        }
+
+        bool fromDesktop = args.Length == 2 && args[0] == "--launch-client";
+        if (fromDesktop)
+        {
+            try
+            {
+                QoderWatcher.OpenClient(args[1]);
+                PetSettings cfg;
+                if (!PetSettings.TryLoad(out cfg) || !cfg.LinkWithQoder) return;
+                if (QoderWatcher.IsPetInstanceRunning())
+                {
+                    QoderWatcher.EnsureWatcherRunning(cfg);
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "千问大小姐 · 桌面联动");
+                Environment.ExitCode = 1;
+                return;
+            }
         }
 
         Trace("Process started");

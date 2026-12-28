@@ -10,7 +10,7 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-417cc5)
 [![Code MIT](https://img.shields.io/badge/Code-MIT-446e82)](LICENSE)
 
-[**下载千问版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.5/QwenLady-Qianwen-v1.0.5.exe)　·　[**下载 Qoder 版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.5/QwenLady-Qoder-v1.0.5.exe)　·　[**双版本合集**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.5/QwenLady-All-v1.0.5.zip)
+[**下载千问版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.6/QwenLady-Qianwen-v1.0.6.exe)　·　[**下载 Qoder 版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.6/QwenLady-Qoder-v1.0.6.exe)　·　[**双版本合集**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.6/QwenLady-All-v1.0.6.zip)
 
 ![千问大小姐的千问额度页、Qoder 额度页和千言问语台词页](docs/preview.png)
 
@@ -42,7 +42,11 @@
 3. 点击挂件旁的 **☰** 或右键托盘图标打开设置。可选四档大小、左下或右下停靠、独立桌面显示、动效和音效。
 4. 想让她随客户端出现，打开 **绑定千问启动** 或 **绑定 Qoder 启动**。此选项会将程序复制到当前用户的本地目录，并在登录时启动守护程序。
 
-**退出后怎么再打开？** 选择「退出千问大小姐」只关闭挂件。守护程序仍在时，重新打开客户端窗口，或切到其他应用再切回客户端，就会重新唤起挂件。也可双击守护托盘图标立即打开。选择「退出守护」会停止本次登录期间的监听，重新运行已绑定的挂件即可恢复。
+**桌面快捷方式联动**　开启绑定时，程序会备份当前用户桌面上匹配的客户端快捷方式，再让该图标同时打开客户端和大小姐。原图标、参数和工作目录由原快捷方式提供。清空托盘后，从该图标打开客户端即可恢复挂件和守护。取消绑定会还原仍指向本挂件的快捷方式。备份位于下方安装目录的 `OriginalShortcuts` 文件夹，请在卸载前先取消绑定。
+
+支持千问默认路径的「千问」「Qianwen」及「Qoder CN」「Qoder」「Qoder IDE」「QoderWork」标准桌面图标。没有匹配图标时仍可使用登录守护。开始菜单、任务栏和公共桌面不改动。桌面图标被客户端更新覆盖后，可关闭再开启绑定。OneDrive 同步桌面时，其他电脑也需要相同的安装路径。
+
+**退出后怎么再打开？** 选择「退出千问大小姐」只关闭挂件。守护程序仍在时，重新打开客户端窗口，或切到其他应用再切回客户端，就会重新唤起挂件。也可双击守护托盘图标立即打开。选择「退出守护」会停止本次登录期间的监听，从已联动的桌面图标启动客户端，或重新运行已绑定的挂件即可恢复。
 
 <details>
 <summary><b>查看气泡互动演示</b></summary>
@@ -96,7 +100,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 .\qoder-desktop-pet\build.ps1
 ```
 
-合集位于 `dist\v1.0.5\`。用 `Get-FileHash .\QwenLady-All-v1.0.5.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.5/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
+合集位于 `dist\v1.0.6\`。用 `Get-FileHash .\QwenLady-All-v1.0.6.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.6/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
 
 <details>
 <summary><b>调试参数与反馈</b></summary>

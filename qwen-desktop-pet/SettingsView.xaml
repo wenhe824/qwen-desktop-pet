@@ -424,7 +424,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="绑定千问启动" Style="{StaticResource Row}"/>
-                                <ToggleButton x:Name="SwitchLink" Grid.Column="1" Style="{StaticResource Switch}" Margin="0,0,11,0" ToolTip="随千问自动拉起，并在开机后守护"/>
+                                <ToggleButton x:Name="SwitchLink" Grid.Column="1" Style="{StaticResource Switch}" Margin="0,0,11,0" ToolTip="开启登录守护并联动已有桌面快捷方式，关闭时还原原快捷方式"/>
                             </Grid>
                         </StackPanel>
                     </Border>

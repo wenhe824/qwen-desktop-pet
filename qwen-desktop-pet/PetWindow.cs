@@ -23,8 +23,8 @@ using MediaBrushes = System.Windows.Media.Brushes;
 
 [assembly: AssemblyTitle("千问大小姐 · 千问版")]
 [assembly: AssemblyProduct("千问大小姐")]
-[assembly: AssemblyVersion("1.0.5.0")]
-[assembly: AssemblyFileVersion("1.0.5.0")]
+[assembly: AssemblyVersion("1.0.6.0")]
+[assembly: AssemblyFileVersion("1.0.6.0")]
 
 internal sealed class PetWindow : Window
 {
@@ -1431,7 +1431,19 @@ internal static class QwenWatcher
         }
     }
 
-    internal static void EnableBinding(PetSettings settings, bool startWatcher)
+    private static readonly string[] DesktopNames = { "千问", "Qianwen" };
+
+    private static bool MatchesClient(string path)
+    {
+        return HostWindow.MatchesQianwenExecutable(path);
+    }
+
+    internal static void OpenClient(string name)
+    {
+        DesktopLink.Launch(InstalledPetExePath, DesktopNames, MatchesClient, name);
+    }
+
+    internal static void EnableBinding(PetSettings settings, bool startWatcher, bool configureDesktop = true)
     {
         string current = CurrentExePath();
         string petTarget = SyncCopy(current, InstalledPetExePath) ? InstalledPetExePath : current;
@@ -1447,10 +1459,13 @@ internal static class QwenWatcher
 
         if (startWatcher)
             StartWatcherProcess(launchExe);
+        if (configureDesktop && File.Exists(InstalledPetExePath))
+            DesktopLink.Configure(InstalledPetExePath, DesktopNames, MatchesClient, true);
     }
 
     internal static void DisableBinding(PetSettings settings)
     {
+        DesktopLink.Configure(InstalledPetExePath, DesktopNames, MatchesClient, false);
         SaveBinding(settings, false, settings.TargetExePath);
         using (RegistryKey key = Registry.CurrentUser.OpenSubKey(RunKeyPath, true))
         {
@@ -1474,7 +1489,7 @@ internal static class QwenWatcher
     {
         try
         {
-            EnableBinding(settings, true);
+            EnableBinding(settings, true, false);
         }
         catch
         {
@@ -1502,7 +1517,7 @@ internal static class QwenWatcher
         });
     }
 
-    private static bool IsPetInstanceRunning()
+    internal static bool IsPetInstanceRunning()
     {
         bool created;
         using (var probe = new Mutex(false, PetMutexName, out created))
@@ -1662,6 +1677,7 @@ internal static class QwenWatcher
     {
         if (!AboutWindow.CheckResources()) return 13;
         if (!LaunchRetry.SelfTest()) return 1;
+        if (!DesktopLink.SelfTest()) return 14;
 
         var q1 = QuotaReader.Parse("我的积分 积分余额","1,234","5小时限额已使用25%","7天限额已使用80%");
         if (q1==null || q1.RemainingPercent!=20 || !q1.Summary.Contains("1234")) return 4;
@@ -1781,6 +1797,28 @@ internal static class Program
             }
             catch (Exception ex) { LogCliError("unbind", ex); Environment.ExitCode = 1; }
             return;
+        }
+
+        bool fromDesktop = args.Length == 2 && args[0] == "--launch-client";
+        if (fromDesktop)
+        {
+            try
+            {
+                QwenWatcher.OpenClient(args[1]);
+                PetSettings cfg;
+                if (!PetSettings.TryLoad(out cfg) || !cfg.LinkWithQianwen) return;
+                if (QwenWatcher.IsPetInstanceRunning())
+                {
+                    QwenWatcher.EnsureWatcherRunning(cfg);
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "千问大小姐 · 桌面联动");
+                Environment.ExitCode = 1;
+                return;
+            }
         }
 
         Trace("Process started");
