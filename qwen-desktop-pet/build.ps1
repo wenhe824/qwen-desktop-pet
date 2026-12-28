@@ -28,6 +28,7 @@ $argsForCompiler += 'PetAssets.cs', 'HostWindow.cs', 'QuotaReader.cs', 'Settings
 $argsForCompiler += Join-Path (Split-Path -Parent $root) 'shared\QuotaFields.cs'
 $repo = Split-Path -Parent $root
 $argsForCompiler += Join-Path $repo 'shared\AboutWindow.cs'
+$argsForCompiler += Join-Path $repo 'shared\LaunchRetry.cs'
 foreach ($path in 'shared\AboutView.xaml', 'LICENSE', 'ASSETS.md', 'THIRD_PARTY_NOTICES.md', 'LICENSES\CC-BY-NC-SA-4.0.txt') {
     $argsForCompiler += "/resource:$(Join-Path $repo $path),$(Split-Path $path -Leaf)"
 }

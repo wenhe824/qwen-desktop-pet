@@ -23,8 +23,8 @@ using MediaBrushes = System.Windows.Media.Brushes;
 
 [assembly: AssemblyTitle("千问大小姐 · Qoder版")]
 [assembly: AssemblyProduct("千问大小姐")]
-[assembly: AssemblyVersion("1.0.4.0")]
-[assembly: AssemblyFileVersion("1.0.4.0")]
+[assembly: AssemblyVersion("1.0.5.0")]
+[assembly: AssemblyFileVersion("1.0.5.0")]
 
 internal sealed class PetWindow : Window
 {
@@ -1395,34 +1395,6 @@ internal static class QoderWatcher
         get { return Path.Combine(WidgetDataDir, "千问大小姐.exe"); }
     }
 
-    private sealed class LaunchRetry
-    {
-        private static readonly int[] DelaysMs = { 2000, 4000, 8000 };
-        private int failures;
-        private long nextAttemptAt;
-        private bool launched;
-
-        internal bool ShouldAttempt(bool hostRunning, bool petRunning, long now)
-        {
-            if (!hostRunning)
-            {
-                failures = 0;
-                nextAttemptAt = 0;
-                launched = false;
-                return false;
-            }
-            if (petRunning) launched = true;
-            return !launched && failures <= DelaysMs.Length && now >= nextAttemptAt;
-        }
-
-        internal void RecordAttempt(bool started, long now)
-        {
-            if (started) { launched = true; return; }
-            if (failures < DelaysMs.Length) nextAttemptAt = now + DelaysMs[failures];
-            failures++;
-        }
-    }
-
     private static string CurrentExePath()
     {
         return Assembly.GetExecutingAssembly().Location;
@@ -1557,11 +1529,19 @@ internal static class QoderWatcher
     internal static void WatchLoop()
     {
         bool created;
+        using (var wake = new EventWaitHandle(false, EventResetMode.AutoReset, WatcherMutexName + ".Wake"))
         using (var mutex = new Mutex(true, WatcherMutexName, out created))
         {
             if (!created)
             {
-                try { if (!mutex.WaitOne(3000)) return; }
+                try
+                {
+                    if (!mutex.WaitOne(0))
+                    {
+                        wake.Set();
+                        return;
+                    }
+                }
                 catch (AbandonedMutexException) { }
             }
 
@@ -1607,8 +1587,26 @@ internal static class QoderWatcher
             };
             watcherTray.DoubleClick += delegate { openPet(); };
 
+            var timer = new Forms.Timer { Interval = 250 };
+            long nextScan = 0;
+            IntPtr lastForeground = IntPtr.Zero;
             Action tickAction = delegate
             {
+                long now = clock.ElapsedMilliseconds;
+                IntPtr foreground = HostWindow.GetForegroundWindow();
+                if (wake.WaitOne(0)) retry.RequestLaunch();
+                else if (now < nextScan)
+                {
+                    // Track fast task switches without reading settings on every timer tick.
+                    if (foreground == lastForeground) return;
+                    if (IsPetInstanceRunning())
+                    {
+                        lastForeground = foreground;
+                        return;
+                    }
+                }
+                lastForeground = foreground;
+                nextScan = now + 2000;
                 bool petRunning = IsPetInstanceRunning();
                 watcherTray.Visible = !petRunning;
                 PetSettings current;
@@ -1618,15 +1616,14 @@ internal static class QoderWatcher
                     Forms.Application.ExitThread();
                     return;
                 }
-                bool hostRunning = HostWindow.IsQoderProcessRunning();
-                if (retry.ShouldAttempt(hostRunning, petRunning, clock.ElapsedMilliseconds))
+                IntPtr host = HostWindow.IsQoder(foreground) ? foreground : HostWindow.FindQoder();
+                if (retry.ShouldAttempt(host, host != IntPtr.Zero && HostWindow.IsHostForeground(host), petRunning, now))
                 {
                     bool started = LaunchInstalledPet(current);
                     retry.RecordAttempt(started, clock.ElapsedMilliseconds);
                 }
             };
 
-            var timer = new Forms.Timer { Interval = 2000 };
             timer.Tick += delegate { tickAction(); };
             tickAction();
             timer.Start();
@@ -1650,12 +1647,7 @@ internal static class QoderWatcher
     internal static int SelfTest()
     {
         if (!AboutWindow.CheckResources()) return 13;
-        var retry = new LaunchRetry();
-        if (retry.ShouldAttempt(false, false, 0) || !retry.ShouldAttempt(true, false, 0)) return 1;
-        retry.RecordAttempt(false, 0);
-        if (retry.ShouldAttempt(true, false, 1999) || !retry.ShouldAttempt(true, false, 2000)) return 2;
-        retry.RecordAttempt(true, 2000);
-        if (retry.ShouldAttempt(true, false, 3000)) return 3;
+        if (!LaunchRetry.SelfTest()) return 1;
 
         var q1 = QuotaReader.ParseUsageLogLine("[2026-12-25T10:57:56.408Z] [INFO] [main] [Auth] [AccountUsage] 用量响应摘要 " + "{\"status\":200,\"qoderUsage\":{\"isQuotaExceeded\":false,\"userQuota\":{\"total\":500,\"used\":125,\"remaining\":375}}}");
         if (q1 == null || Math.Abs(q1.RemainingPercent - 75.0) > 0.01 || !q1.Summary.Contains("375 / 500")) return 4;
