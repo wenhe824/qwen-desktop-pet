@@ -30,6 +30,8 @@ internal sealed class PetSettings
     public double ManualRemainingPercent = double.NaN;
     public string LastSummary = "", LastRead = "";
     public double LastRemaining = -1;
+    public double LastAddOnPercent = -1;
+    public string LastAddOnSummary = "";
     public string ManualNote = "";
 
     private static string SettingsPath
@@ -91,6 +93,8 @@ internal sealed class PetSettings
             snapshot.ManualRemainingPercent = (double.IsNaN(manualPct) || manualPct < 0 || manualPct > 100) ? double.NaN : manualPct;
             snapshot.ManualNote = Read(values, "manualNote", "");
 
+            snapshot.LastAddOnPercent = ReadNumber(values, "lastAddOnPercent", -1);
+            snapshot.LastAddOnSummary = Read(values, "lastAddOnSummary", "");
             snapshot.LastSummary = Read(values, "lastSummary", "");
             snapshot.LastRead = Read(values, "lastRead", "");
             snapshot.LastRemaining = ReadNumber(values, "lastRemaining", -1);
@@ -128,6 +132,8 @@ internal sealed class PetSettings
             { "desktopY", double.IsNaN(DesktopY) ? null : (object)DesktopY },
             { "bubblePage", BubblePage },
             { "manualRemainingPercent", double.IsNaN(ManualRemainingPercent) ? null : (object)ManualRemainingPercent },
+            { "lastAddOnPercent", LastAddOnPercent },
+            { "lastAddOnSummary", LastAddOnSummary },
             { "lastSummary", LastSummary },
             { "lastRead", LastRead },
             { "lastRemaining", LastRemaining },

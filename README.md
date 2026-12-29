@@ -10,7 +10,7 @@
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-417cc5)
 [![Code MIT](https://img.shields.io/badge/Code-MIT-446e82)](LICENSE)
 
-[**下载千问版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.6/QwenLady-Qianwen-v1.0.6.exe)　·　[**下载 Qoder 版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.6/QwenLady-Qoder-v1.0.6.exe)　·　[**双版本合集**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.6/QwenLady-All-v1.0.6.zip)
+[**下载千问版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.7/QwenLady-Qianwen-v1.0.7.exe)　·　[**下载 Qoder 版**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.7/QwenLady-Qoder-v1.0.7.exe)　·　[**双版本合集**](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.7/QwenLady-All-v1.0.7.zip)
 
 ![千问大小姐的千问额度页、Qoder 额度页和千言问语台词页](docs/preview.png)
 
@@ -27,7 +27,7 @@
 | 客户端 | 气泡里能看到什么 | 数据从哪里来 |
 | --- | --- | --- |
 | **千问** | 积分余额、5 小时和 7 天限额、可用的周重置时间 | 优先读本机有效缓存，必要时识别「我的积分」面板 |
-| **Qoder** | 剩余 Credits、总量、已用比例 | 本机用量日志，手动同步时可回退到窗口文字 |
+| **Qoder** | 套餐内 Credits 和资源包各自的剩余量、总量及已用比例 | 本机用量日志，手动同步时可回退到窗口文字 |
 
 千问版的进度条取两项限额中**剩余较少的一项**。例如 5 小时已用 12%、7 天已用 32%，条上显示剩余 68%。积分余额单独列出。
 
@@ -67,16 +67,20 @@
 
 </details>
 
+## 检查更新
+
+在千问版或 Qoder 版的 **设置 → 检查更新** 中手动查询 GitHub 最新正式版。发现新版本会打开[发布页](https://github.com/wenhe824/qwen-desktop-pet/releases/latest)，请选择对应版本的 EXE。没有新版本会提示当前版本号。检查失败时可以选择直接访问发布页。挂件不会自动下载、安装或替换文件。
+
 ## 额度没有更新？
 
 - **千问**　打开千问 Go! 右上角「我的积分」，保持面板可见，再点「同步窗口」。文字识别需要 Windows 中文 OCR 支持。
-- **Qoder**　先在客户端打开用量页面，再点「同步窗口」。超过 24 小时的用量记录不会作为新读数。客户端格式发生变化时，识别可能失败。
+- **Qoder**　先在客户端打开「我的用量」并刷新，再点挂件的「同步窗口」。紫色进度条显示套餐内余额，青绿色进度条显示资源包余额。两项独立计算。资源包只读取本机用量日志中的 addOnQuota，有总量且已用完时显示 0%，缺失或无效时隐藏。超过 24 小时的用量记录不会作为新读数。客户端格式发生变化时，识别可能失败。
 - **手动记录**　点「记一笔」，输入剩余百分比 `68` 或剩余量与总量 `1200/2000`。已保存的历史读数带有时间，请以客户端实际显示为准。
 - **找不到挂件**　切回对应客户端，检查是否暂停跟随。若开启了鼠标穿透，从托盘进入设置，点击「唤回千问大小姐」。
 
 ## 本地数据与卸载
 
-额度解析在本机完成。千问版读取 `%LOCALAPPDATA%\Qianwen\User Data\Default\Local Storage\leveldb` 中的 `points-account`，OCR 只处理积分面板上方区域。Qoder 版读取 `%APPDATA%\com.qodercn.app.stable\logs\<会话>\main.log` 的用量摘要。挂件不上传缓存、日志或截图。设置和最近的用量摘要会写入本机 `settings.json`。
+仅在点击「检查更新」时请求 GitHub 公开发布信息，不附带本机额度、账号或日志。额度解析在本机完成。千问版读取 `%LOCALAPPDATA%\Qianwen\User Data\Default\Local Storage\leveldb` 中的 `points-account`，OCR 只处理积分面板上方区域。Qoder 版读取 `%APPDATA%\com.qodercn.app.stable\logs\<会话>\main.log` 的用量摘要。挂件不上传缓存、日志或截图。设置和最近的用量摘要会写入本机 `settings.json`。
 
 | 版本 | 安装目录 | 当前用户 Run 启动项 |
 | --- | --- | --- |
@@ -100,7 +104,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 .\qoder-desktop-pet\build.ps1
 ```
 
-合集位于 `dist\v1.0.6\`。用 `Get-FileHash .\QwenLady-All-v1.0.6.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.6/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
+合集位于 `dist\v1.0.7\`。用 `Get-FileHash .\QwenLady-All-v1.0.7.zip -Algorithm SHA256` 与发布页的 [SHA256SUMS.txt](https://github.com/wenhe824/qwen-desktop-pet/releases/download/v1.0.7/SHA256SUMS.txt) 对照。自行重新编译的文件可能因编译时间等因素产生不同哈希。
 
 <details>
 <summary><b>调试参数与反馈</b></summary>
@@ -109,7 +113,7 @@ Windows 10 / 11 x64，使用 Windows PowerShell 5.1 和系统自带的 .NET Fram
 
 | 参数 | 作用 |
 | --- | --- |
-| `--self-test` | 测试数据解析、启动重试和设置读写，退出码 0 表示通过 |
+| `--self-test` | 测试数据解析、版本比较、启动重试和设置读写，退出码 0 表示通过 |
 | `--quota-cache-test` | 千问版检查缓存，仅输出额度摘要或无有效缓存提示 |
 | `--quota-test` | 千问版测试积分面板，Qoder 版测试用量日志与窗口文字 |
 | `--settings` | 启动时打开设置 |

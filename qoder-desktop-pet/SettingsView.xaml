@@ -279,8 +279,12 @@
                 </Border>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="11,0,8,0">
                     <TextBlock Text="千问大小姐 · 设置" FontSize="16.5" FontWeight="Bold" Foreground="#3B4894"/>
+                    <StackPanel Orientation="Horizontal">
                     <Button x:Name="AboutButton" Content="关于与开源许可  ›" Style="{StaticResource Ghost}"
                             HorizontalAlignment="Left" Padding="8,3" FontSize="11.5" Margin="0,4,0,0"/>
+                    <Button x:Name="CheckUpdate" Content="检查更新" Style="{StaticResource Ghost}"
+                            ToolTip="发现新版时打开 GitHub 下载页" Padding="8,3" FontSize="11.5" Margin="5,4,0,0"/>
+                    </StackPanel>
                 </StackPanel>
                 <Button x:Name="CloseSettings" Grid.Column="2" Content="×" Style="{StaticResource Round}" VerticalAlignment="Top" ToolTip="关闭"/>
             </Grid>

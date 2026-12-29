@@ -23,8 +23,8 @@ using MediaBrushes = System.Windows.Media.Brushes;
 
 [assembly: AssemblyTitle("千问大小姐 · Qoder版")]
 [assembly: AssemblyProduct("千问大小姐")]
-[assembly: AssemblyVersion("1.0.6.0")]
-[assembly: AssemblyFileVersion("1.0.6.0")]
+[assembly: AssemblyVersion("1.0.7.0")]
+[assembly: AssemblyFileVersion("1.0.7.0")]
 
 internal sealed class PetWindow : Window
 {
@@ -154,7 +154,8 @@ internal sealed class PetWindow : Window
         if (sample == null && settings.LastRemaining >= 0 && settings.LastRemaining <= 100 &&
             DateTimeOffset.TryParse(settings.LastRead, out previous) && previous <= DateTimeOffset.Now &&
             DateTimeOffset.Now - previous < TimeSpan.FromDays(1))
-            sample = new QoderQuotaSample(settings.LastRemaining, settings.LastSummary, previous, false);
+            sample = new QoderQuotaSample(settings.LastRemaining, settings.LastSummary, previous, false,
+                settings.LastAddOnPercent, settings.LastAddOnSummary);
 
         ApplyCharacterSize();
 
@@ -1243,11 +1244,14 @@ internal sealed class PetWindow : Window
             }
             else
             {
-                bool changed = sample == null || sample.IsManual || sample.Summary != result.Summary;
+                bool changed = sample == null || sample.IsManual || sample.Summary != result.Summary ||
+                    sample.AddOnSummary != result.AddOnSummary;
                 sample = result;
                 settings.LastRead = sample.ReadAt.ToString("o", CultureInfo.InvariantCulture);
                 settings.LastRemaining = sample.RemainingPercent;
                 settings.LastSummary = sample.Summary;
+                settings.LastAddOnPercent = sample.AddOnPercent;
+                settings.LastAddOnSummary = sample.AddOnSummary;
                 if (automatic && !bubbleOpen && settings.BubblePage != "quota") ShowPage(true);
                 settings.ManualRemainingPercent = double.NaN;
                 settings.ManualNote = "";
@@ -1287,6 +1291,14 @@ internal sealed class PetWindow : Window
         var note = Part<TextBlock>("QuotaStatus");
         var now = DateTimeOffset.Now;
         double trackWidth = quotaTrack.ActualWidth > 10 ? quotaTrack.ActualWidth : 260;
+        bool showPack = sample != null && sample.HasAddOn && !sample.IsManual;
+        Part<StackPanel>("PackPage").Visibility = showPack ? Visibility.Visible : Visibility.Collapsed;
+        if (showPack)
+        {
+            Part<TextBlock>("PackValue").Text = FormatPercent(sample.AddOnPercent);
+            Part<TextBlock>("PackDetails").Text = sample.AddOnSummary;
+            Part<Border>("PackFill").Width = trackWidth * sample.AddOnPercent / 100;
+        }
 
         if (sample == null)
         {
@@ -1302,8 +1314,8 @@ internal sealed class PetWindow : Window
 
         double remaining = Math.Max(0, Math.Min(100, sample.RemainingPercent));
         value.Text = FormatPercent(remaining);
-        Part<TextBlock>("QuotaLabel").Text = sample.IsManual ? "手动剩余" : "Credits 剩余";
-        details.Text = sample.Summary;
+        Part<TextBlock>("QuotaLabel").Text = sample.IsManual ? "手动剩余" : showPack ? "套餐内 Credits 剩余" : "Credits 剩余";
+        details.Text = showPack ? sample.Summary.Replace("Credits 剩余", "剩余") : sample.Summary;
         note.Text = status ?? ((sample.IsManual ? "手动记录" : "上次读取") + " · " + sample.ReadAt.ToString("MM/dd HH:mm"));
 
         quotaFill.Opacity = 1.0;
@@ -1668,6 +1680,7 @@ internal static class QoderWatcher
         if (!AboutWindow.CheckResources()) return 13;
         if (!LaunchRetry.SelfTest()) return 1;
         if (!DesktopLink.SelfTest()) return 14;
+        if (!ReleaseCheck.SelfTest()) return 15;
 
         var q1 = QuotaReader.ParseUsageLogLine("[2026-12-25T10:57:56.408Z] [INFO] [main] [Auth] [AccountUsage] 用量响应摘要 " + "{\"status\":200,\"qoderUsage\":{\"isQuotaExceeded\":false,\"userQuota\":{\"total\":500,\"used\":125,\"remaining\":375}}}");
         if (q1 == null || Math.Abs(q1.RemainingPercent - 75.0) > 0.01 || !q1.Summary.Contains("375 / 500")) return 4;
@@ -1676,6 +1689,14 @@ internal static class QoderWatcher
         var q3 = QuotaReader.ParseManualInput("75%", DateTimeOffset.Now);
         if (q3 == null || Math.Abs(q3.RemainingPercent - 75.0) > 0.01) return 6;
         const string sampleLogJson = "{\"status\":200,\"displayMode\":\"qoder\",\"hasQoderUsage\":true,\"qoderUsage\":{\"userType\":\"pro\",\"usageType\":\"credits\",\"totalUsagePercentage\":40,\"isQuotaExceeded\":false,\"userQuota\":{\"total\":300,\"used\":120,\"remaining\":180,\"percentage\":40,\"unit\":\"credits\"}}}";
+        const string withPack = @"{""qoderUsage"":{""userQuota"":{""total"":2000,""used"":425,""remaining"":1575},""addOnQuota"":{""total"":200,""used"":100,""remaining"":100}}}";
+        var dual = QuotaReader.ParseUsageSummary(withPack, DateTimeOffset.Now);
+        if (dual == null || !dual.HasAddOn || dual.AddOnPercent != 50 || !dual.AddOnSummary.Contains("100 / 200")
+            || Math.Abs(dual.RemainingPercent - 78.75) > .001 || q1.HasAddOn) return 16;
+        var exhausted = QuotaReader.ParseUsageSummary(withPack.Replace("\"used\":100,\"remaining\":100", "\"used\":200"), DateTimeOffset.Now);
+        if (exhausted == null || !exhausted.HasAddOn || exhausted.AddOnPercent != 0) return 17;
+        var invalid = QuotaReader.ParseUsageSummary(withPack.Replace("\"remaining\":100", "\"remaining\":101"), DateTimeOffset.Now);
+        if (invalid == null || invalid.HasAddOn || !invalid.Summary.Contains("1575 / 2000")) return 18;
         var inferred = QuotaReader.ParseUsageSummary(sampleLogJson.Replace("\"remaining\":180,", ""), DateTimeOffset.Now);
         if (inferred == null || Math.Abs(inferred.RemainingPercent - 60) > 0.01) return 10;
         foreach (string bad in new[] { "null", "true", "\"bad\"", "-2", "301", "\"NaN\"", "50" })
@@ -1697,6 +1718,8 @@ internal static class QoderWatcher
         {
             LinkWithQoder = true,
             TargetExePath = @"C:\Test\千问大小姐.exe",
+            LastAddOnPercent = dual.AddOnPercent,
+            LastAddOnSummary = dual.AddOnSummary,
             ManualRemainingPercent = 66.5,
             BubblePage = "talk"
         };
@@ -1705,6 +1728,7 @@ internal static class QoderWatcher
         {
             PetSettings parsed;
             if (!original.Save(tempFile) || !PetSettings.TryLoad(tempFile, out parsed) ||
+                parsed.LastAddOnPercent != dual.AddOnPercent || parsed.LastAddOnSummary != dual.AddOnSummary ||
                 !parsed.LinkWithQoder || parsed.TargetExePath != original.TargetExePath ||
                 Math.Abs(parsed.ManualRemainingPercent - 66.5) > 0.01 || parsed.BubblePage != "talk") return 7;
         }
@@ -1745,7 +1769,7 @@ internal static class Program
         {
             var host = HostWindow.FindQoder();
             var cached = QuotaReader.ReadLog();
-            Console.WriteLine(cached == null ? "No usage log" : cached.Summary + " | at " + cached.ReadAt.ToString("yyyy-MM-dd HH:mm:ss"));
+            Console.WriteLine(cached == null ? "No usage log" : cached.Summary + (cached.HasAddOn ? " | 资源包 " + cached.AddOnSummary : "") + " | at " + cached.ReadAt.ToString("yyyy-MM-dd HH:mm:ss"));
             try
             {
                 var result = QuotaReader.ReadWindow(host, IntPtr.Zero);

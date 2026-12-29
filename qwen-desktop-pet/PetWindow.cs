@@ -23,8 +23,8 @@ using MediaBrushes = System.Windows.Media.Brushes;
 
 [assembly: AssemblyTitle("千问大小姐 · 千问版")]
 [assembly: AssemblyProduct("千问大小姐")]
-[assembly: AssemblyVersion("1.0.6.0")]
-[assembly: AssemblyFileVersion("1.0.6.0")]
+[assembly: AssemblyVersion("1.0.7.0")]
+[assembly: AssemblyFileVersion("1.0.7.0")]
 
 internal sealed class PetWindow : Window
 {
@@ -1678,6 +1678,7 @@ internal static class QwenWatcher
         if (!AboutWindow.CheckResources()) return 13;
         if (!LaunchRetry.SelfTest()) return 1;
         if (!DesktopLink.SelfTest()) return 14;
+        if (!ReleaseCheck.SelfTest()) return 15;
 
         var q1 = QuotaReader.Parse("我的积分 积分余额","1,234","5小时限额已使用25%","7天限额已使用80%");
         if (q1==null || q1.RemainingPercent!=20 || !q1.Summary.Contains("1234")) return 4;

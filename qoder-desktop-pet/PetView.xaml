@@ -172,6 +172,20 @@
                     </Grid>
                     <TextBlock x:Name="QuotaDetails" Text="打开 Qoder 后会自动读取额度；读不到时点 Qoder 的用量页或手动记一笔。"
                                Foreground="#56629E" FontSize="11.5" TextAlignment="Center" TextWrapping="Wrap"/>
+                    <StackPanel x:Name="PackPage" Visibility="Collapsed" Margin="0,7,0,2">
+                        <Grid>
+                            <TextBlock Text="资源包剩余" VerticalAlignment="Center" Foreground="#276D73"
+                                       FontSize="12.5" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="PackValue" HorizontalAlignment="Right" Foreground="#207773"
+                                       FontSize="18" FontWeight="Bold"/>
+                        </Grid>
+                        <Grid Height="7" Margin="0,3,0,5" ClipToBounds="True">
+                            <Border Background="#D2E8E8" CornerRadius="3.5"/>
+                            <Border x:Name="PackFill" Background="#33ADA2" HorizontalAlignment="Left" Width="0" CornerRadius="3.5"/>
+                        </Grid>
+                        <TextBlock x:Name="PackDetails" Foreground="#30666A" FontSize="11.5"
+                                   TextAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
                     <TextBlock x:Name="QuotaStatus" Foreground="#6D63B0" FontSize="11" TextAlignment="Center"
                                TextWrapping="Wrap" Margin="0,3,0,0"/>
 

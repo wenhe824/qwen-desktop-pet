@@ -14,7 +14,7 @@ internal static class HostWindow
     internal static int WindowHeightFor(int characterSize)
     {
         double characterHeight = Math.Round(characterSize * 929.0 / 886.0);
-        return Math.Max(LogicalWindowHeight, (int)Math.Ceiling(characterHeight) + 352);
+        return Math.Max(LogicalWindowHeight, (int)Math.Ceiling(characterHeight) + 440);
     }
     private const int MinHostWidth = 340;
     private const int MinHostHeight = 260;

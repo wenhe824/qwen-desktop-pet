@@ -86,6 +86,8 @@ internal sealed class SettingsWindow : Window
     {
         ((Button)view.FindName("CloseSettings")).Click += delegate { Close(); };
         ((Button)view.FindName("AboutButton")).Click += delegate { new AboutWindow(this).ShowDialog(); };
+        var update = (Button)view.FindName("CheckUpdate");
+        update.Click += delegate { ReleaseCheck.Check(this, update); };
         var header = (Grid)view.FindName("HeaderArea");
         header.MouseLeftButtonDown += delegate(object sender, MouseButtonEventArgs e)
         {

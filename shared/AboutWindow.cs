@@ -17,9 +17,9 @@ internal sealed class AboutWindow : Window
 
     private const string Intro =
         "代码与立绘\n" +
-        "本项目代码采用 MIT 许可。立绘不在 MIT 授权范围内。原作者 ZipZipPipe公开支持再创作，并要求署名、不可商用。软件打包分发范围未明确。请在「美术素材」中查看原文和出处。\n\n" +
+        "本项目代码采用 MIT 许可。立绘不在 MIT 授权范围内。原作者 ZipZipPipe 公开支持再创作，并要求署名、不可商用。软件打包分发范围未明确。请在「美术素材」中查看原文和出处。\n\n" +
         "本地数据与隐私\n" +
-        "千问版在本机读取积分缓存，必要时识别积分面板上方区域。Qoder 版读取本机用量日志，手动同步时可读取窗口文字。挂件不上传这些数据，也不保存截图。\n\n" +
+        "千问版在本机读取积分缓存，必要时识别积分面板上方区域。Qoder 版读取本机用量日志，手动同步时可读取窗口文字。挂件不上传这些数据，也不保存截图。仅点击「检查更新」时向 GitHub 查询最新正式版。\n\n" +
         "设置和最近一次额度摘要保存在当前用户的本地应用数据目录。开启启动绑定会注册当前用户的登录启动项，可在设置中关闭。\n\n" +
         "本项目为非官方同人作品。下方按钮会在默认浏览器打开项目主页。\n" + ProjectUrl;
 
@@ -94,6 +94,7 @@ internal sealed class AboutWindow : Window
             using (var stream = Build.GetManifestResourceStream(name))
             {
                 var layout = (Grid)XamlReader.Load(stream);
+                if (name == "SettingsView.xaml" && !(layout.FindName("CheckUpdate") is Button)) return false;
                 if (layout.FindName(name == "SettingsView.xaml" ? "AboutButton" : "PortraitIdle") == null) return false;
             }
         }

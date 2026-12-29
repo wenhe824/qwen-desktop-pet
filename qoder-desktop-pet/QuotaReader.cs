@@ -12,14 +12,19 @@ internal sealed class QoderQuotaSample
     internal double RemainingPercent { get; private set; }
     internal string Summary { get; private set; }
     internal DateTimeOffset ReadAt { get; private set; }
+    internal double AddOnPercent { get; private set; }
+    internal string AddOnSummary { get; private set; }
+    internal bool HasAddOn { get { return AddOnPercent >= 0 && AddOnPercent <= 100 && !string.IsNullOrEmpty(AddOnSummary); } }
     internal bool IsManual { get; private set; }
 
-    internal QoderQuotaSample(double remainingPercent, string summary, DateTimeOffset readAt, bool isManual)
+    internal QoderQuotaSample(double remainingPercent, string summary, DateTimeOffset readAt, bool isManual, double addOnPercent = -1, string addOnSummary = "")
     {
         RemainingPercent = remainingPercent;
         Summary = summary;
         ReadAt = readAt;
         IsManual = isManual;
+        AddOnPercent = addOnPercent;
+        AddOnSummary = addOnSummary;
     }
 }
 
@@ -134,36 +139,39 @@ internal static class QuotaReader
         if (!root.TryGetValue("qoderUsage", out usageRaw)) return null;
         var usage = usageRaw as Dictionary<string, object>;
         if (usage == null) return null;
-        object quotaRaw;
-        if (!usage.TryGetValue("userQuota", out quotaRaw)) return null;
-        var quota = quotaRaw as Dictionary<string, object>;
-        if (quota == null) return null;
-        double total, remaining = 0, used = 0;
-        if (!QuotaFields.Number(quota, "total", out total)) return null;
+        double total, remaining, extraTotal, extraRemaining;
+        bool exceeded = ToBoolValue(usage, "isQuotaExceeded");
+        bool hasPack = ReadBalance(usage, "addOnQuota", false, out extraTotal, out extraRemaining) && extraTotal > 0;
+        if (!ReadBalance(usage, "userQuota", exceeded, out total, out remaining)) return null;
+        if (total == 0 && !exceeded && !hasPack) return null;
+        double percent = total > 0 ? remaining / total * 100 : 0;
+        string summary = total > 0 ? string.Format(CultureInfo.InvariantCulture,
+            "Credits 剩余 {0} / {1}  ·  已用 {2:0.##}%", FormatNumber(remaining), FormatNumber(total), 100 - percent)
+            : hasPack ? "套餐内 Credits 0 / 0" : "Credits 0 / 0  ·  额度已用尽或无可用额度";
+        if (!hasPack) return new QoderQuotaSample(percent, summary, readAt, false);
+        double packPercent = extraRemaining / extraTotal * 100;
+        string pack = string.Format(CultureInfo.InvariantCulture, "剩余 {0} / {1}  ·  已用 {2:0.##}%",
+            FormatNumber(extraRemaining), FormatNumber(extraTotal), 100 - packPercent);
+        return new QoderQuotaSample(percent, summary, readAt, false, packPercent, pack);
+    }
+
+    private static bool ReadBalance(Dictionary<string, object> usage, string key, bool exceeded,
+        out double total, out double remaining)
+    {
+        total = remaining = 0;
+        object raw;
+        if (!usage.TryGetValue(key, out raw)) return false;
+        var quota = raw as Dictionary<string, object>;
+        if (quota == null || !QuotaFields.Number(quota, "total", out total) || total >= long.MaxValue) return false;
+        double used = 0;
         bool hasRemaining = quota.ContainsKey("remaining");
         bool hasUsed = quota.ContainsKey("used");
-        if (hasRemaining && (!QuotaFields.Number(quota, "remaining", out remaining) || remaining > total)) return null;
-        if (hasUsed && (!QuotaFields.Number(quota, "used", out used) || used > total)) return null;
-        bool exceeded = ToBoolValue(usage, "isQuotaExceeded");
-        if (!hasRemaining && !hasUsed && !exceeded) return null;
+        if (hasRemaining && (!QuotaFields.Number(quota, "remaining", out remaining) || remaining > total)) return false;
+        if (hasUsed && (!QuotaFields.Number(quota, "used", out used) || used > total)) return false;
+        if (!hasRemaining && !hasUsed && !exceeded) return false;
         if (!hasRemaining) remaining = hasUsed ? total - used : 0;
-        if (total >= long.MaxValue || (exceeded && remaining > 0)) return null;
-        if (hasRemaining && hasUsed && Math.Abs(remaining + used - total) > 0.01) return null;
-        double remainingPercent;
-        string summary;
-        if (total > 0)
-        {
-            remainingPercent = remaining / total * 100.0;
-            summary = string.Format(CultureInfo.InvariantCulture,
-                "Credits 剩余 {0} / {1}  ·  已用 {2:0.##}%", FormatNumber(remaining), FormatNumber(total), 100.0 - remainingPercent);
-        }
-        else
-        {
-            remainingPercent = 0;
-            if (!exceeded) return null;
-            summary = "Credits 0 / 0  ·  额度已用尽或无可用额度";
-        }
-        return new QoderQuotaSample(remainingPercent, summary, readAt, false);
+        if (exceeded && remaining > 0) return false;
+        return !hasRemaining || !hasUsed || Math.Abs(remaining + used - total) <= 0.01;
     }
 
     private static string FormatNumber(double value)
@@ -252,7 +260,7 @@ internal static class QuotaReader
     {
         if (string.IsNullOrEmpty(text)) return null;
         string normalized = text.Normalize(NormalizationForm.FormKC).Replace(",", "").Trim();
-        if (!CreditsHintRegex.IsMatch(normalized))
+        if (normalized.Contains("资源包") || !CreditsHintRegex.IsMatch(normalized))
             return null;
 
         Match ratio = RatioRegex.Match(normalized);
